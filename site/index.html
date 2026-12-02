@@ -452,7 +452,7 @@ function renderBrain(){var box=$("brain");if(!box||!box.clientWidth)return;var W
  AGENTS.forEach(function(a){ln(a.id,"twin");ln(a.id,"skills");a.src.forEach(function(k){if(k!=="twin")ln(a.id,k);});});
  active().forEach(function(c){var id="c:"+clean(c.Name);ln(id,"crm");ln(id,"Mercury");if(yes(c["SOPHIA Onboarded"]))ln(id,"SOPHIA");});
  var n=N.length;N.forEach(function(p,i){var a=i/n*Math.PI*2,rr=p.id==="twin"?0:(p.big?140:240);p.x=W/2+Math.cos(a)*rr;p.y=H/2+Math.sin(a)*rr*0.7;p.vx=0;p.vy=0;});
- for(var it=0;it<420;it++){for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var A=N[i],B=N[j],dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy+.01,f=Math.min(1800/d2,2);A.vx+=dx*f*.05;A.vy+=dy*f*.05;B.vx-=dx*f*.05;B.vy-=dy*f*.05;}
+ for(var it=0;it<420;it++){for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var A=N[i],B=N[j],dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy+.01,f=Math.min(3200/d2,3);A.vx+=dx*f*.05;A.vy+=dy*f*.05;B.vx-=dx*f*.05;B.vy-=dy*f*.05;}
   E.forEach(function(e){var A=N[e[0]],B=N[e[1]],dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-85)*.04/d;A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f;});
   N.forEach(function(p){p.vx+=(W/2-p.x)*.004;p.vy+=(H/2-p.y)*.006;if(p.id==="twin"){p.vx+=(W/2-p.x)*.05;p.vy+=(H/2-p.y)*.05;}p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;});}
  var x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;N.forEach(function(p){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);});var pad=40,sx=(W-pad*2-120)/Math.max(1,x1-x0),sy=(H-pad*2)/Math.max(1,y1-y0),s=Math.min(sx,sy,1.6);var ox=(W-(x1-x0)*s)/2-60,oy=(H-(y1-y0)*s)/2;N.forEach(function(p){p.x=(p.x-x0)*s+ox+60;p.y=(p.y-y0)*s+oy;});
