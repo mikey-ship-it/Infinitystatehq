@@ -10,7 +10,7 @@ description: >-
 
 ## The AI Brain (your whole patch)
 
-Notion page `42af87ca35408146927fde898141720b`, "AI Brain", in the ISE HQ teamspace. It is the one home for everything Infinity State, with one master copy of each thing:
+Notion page `42af87ca35408146927fde898141720b`, "AI Brain", in the "infinitystatehq - AI BRAIN" teamspace. It is the one home for everything Infinity State, with one master copy of each thing:
 - Mikey's digital twin (below)
 - Infinity State HQ Skills, with Team Rules and Agent Context
 - CRM: 1-on-1 Clients, leads, Invoices, Email Subscribers, Weekly Emails

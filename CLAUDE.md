@@ -4,7 +4,7 @@ This project runs Mikey Ferraris's AI team for Infinity State, his founder perfo
 
 ## Notion is the brain
 
-Everything about the business lives in Notion under one page, **AI Brain** (`42af87ca35408146927fde898141720b`), in the ISE HQ teamspace. One master copy of each thing. Read it, don't copy it here. Nothing in its Archive is current.
+Everything about the business lives in Notion under one page, **AI Brain** (`42af87ca35408146927fde898141720b`), in its own Notion teamspace, "infinitystatehq - AI BRAIN". One master copy of each thing. Read it, don't copy it here. Nothing in its Archive is current.
 - **Digital twin, Part A:** Notion page `33ff87ca354081aa8339d9902dcf0583`. Every agent reads this first.
 - **Team Rules:** Notion page `42af87ca354081b3a2d8c5cb363f60de`.
 - **Infinity State HQ Skills** (readable copy of every skill, used by the Claude app and Grok Bot): Notion page `42af87ca3540810d89d7e6c0e686b73c`.
