@@ -22,7 +22,7 @@ Everything about the business lives in Notion under one page, **AI Brain** (`42a
 | Hermes | Newsletter, email list, warm leads | `hermes-newsletter` | `/hermes` |
 | Mercury | Client admin and invoices (main home is Grok Bot) | `coaching-client-admin` | `/mercury` |
 | SOPHIA | Founder check-ins | `infinity-state` | `/sophia` |
-| Mnemosyne | Keeps the digital twin current, weekly skills review | `mnemosyne-digital-twin` | `/mnemosyne` |
+| Mnemosyne | Keeps the AI Brain current (twin, skills, rules, CRM), weekly skills review | `mnemosyne-digital-twin` | `/mnemosyne` |
 
 Business flow: Athena and Apollo bring new leads, Hermes brings warm leads, VICTORIA converts, Mercury onboards, SOPHIA supports clients between sessions.
 
