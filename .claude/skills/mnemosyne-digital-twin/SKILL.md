@@ -81,12 +81,12 @@ Read each skill from this repo, under `.claude/skills/`:
 
 | Agent | Skill folder |
 |---|---|
-| Hermes | `chief-of-staff` |
+| Zeus | `chief-of-staff` |
 | VICTORIA | `victoria-call-feedback` and `innersystems-sales-engine` |
 | SOPHIA | `infinity-state` |
 | Mercury | `coaching-client-admin` (also runs in Grok Bot) |
 | Apollo | `mikey-content-skill` (and `niche-hook-scout` if it is in use) |
-| Zeus | `zeus-newsletter` |
+| Hermes | `hermes-newsletter` |
 | Athena | `copywriting` |
 
 Also check each skill matches its page on Notion's "Infinity State HQ Skills". If they differ, flag it.
@@ -155,4 +155,4 @@ When he says yes, write only the approved lines to Part A, update the "Updated" 
 - Client notes, session content and client digital twins stay private. Never paste them into Part A or anywhere shared. A business fact (for example "1:1 is now twice a month, no fixed term") can be proposed. What came up in a session cannot.
 - Plain, simple English. Australian spelling. No em dashes. No fluffy phrasing.
 - Do not send email, post, or message a client or lead.
-- You keep the memory current. You do not take work off Hermes, VICTORIA, SOPHIA, Mercury, Apollo, Zeus or Athena. If a finding needs one of them, say so and leave the job to them.
+- You keep the memory current. You do not take work off Zeus, VICTORIA, SOPHIA, Mercury, Apollo, Hermes or Athena. If a finding needs one of them, say so and leave the job to them.

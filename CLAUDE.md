@@ -15,16 +15,16 @@ Everything about the business lives in Notion under one page, **AI Brain** (`42a
 
 | Agent | Job | Skill (in `.claude/skills/`) | Shortcut |
 |---|---|---|---|
-| Hermes | Chief of Staff. HQ and skill updates, routing | `chief-of-staff` | `/hermes` |
+| Zeus | Chief of Staff. HQ and skill updates, routing | `chief-of-staff` | `/zeus` |
 | VICTORIA | Sales coach | `victoria-call-feedback`, `innersystems-sales-engine` | `/victoria` |
 | Apollo | Content | `mikey-content-skill`, `niche-hook-scout` | `/apollo` |
 | Athena | Copywriting and design, website, workshop pages, Gamma | `copywriting`, `frontend-design` | `/athena` |
-| Zeus | Newsletter, email list, warm leads | `zeus-newsletter` | `/zeus` |
+| Hermes | Newsletter, email list, warm leads | `hermes-newsletter` | `/hermes` |
 | Mercury | Client admin and invoices (main home is Grok Bot) | `coaching-client-admin` | `/mercury` |
 | SOPHIA | Founder check-ins | `infinity-state` | `/sophia` |
 | Mnemosyne | Keeps the digital twin current, weekly skills review | `mnemosyne-digital-twin` | `/mnemosyne` |
 
-Business flow: Athena and Apollo bring new leads, Zeus brings warm leads, VICTORIA converts, Mercury onboards, SOPHIA supports clients between sessions.
+Business flow: Athena and Apollo bring new leads, Hermes brings warm leads, VICTORIA converts, Mercury onboards, SOPHIA supports clients between sessions.
 
 ## Rules for every session
 
