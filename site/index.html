@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Infinity State HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#fc4800;--amber:#ffb054;--ink:#0f0c0d;--t1:#f6f1ec;--t2:rgba(246,241,236,.68);--t3:rgba(246,241,236,.56);--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--glass:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));--display:"Cormorant Garamond",Garamond,serif;--body:Geist,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--t1);font-family:var(--body);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 55% -5%,rgba(252,72,0,.36),transparent 70%),radial-gradient(40% 40% at 8% 30%,rgba(255,176,84,.1),transparent 70%),radial-gradient(45% 50% at 95% 85%,rgba(252,72,0,.13),transparent 70%),#0f0c0d}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}.num{font-variant-numeric:tabular-nums}.muted{color:var(--t3)}.warn{color:#ff9a6b}
+.app{display:grid;grid-template-columns:104px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;z-index:20}
+.logo{width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-family:var(--display);font-size:30px;color:#fff;margin-bottom:14px;box-shadow:0 8px 30px rgba(252,72,0,.45)}
+.nb{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:6px 0;color:var(--t2);font-size:11px}
+.nb .c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line2);transition:all .2s}
+.nb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
+.nb:hover{color:var(--t1)}.nb:hover .c{background:rgba(255,255,255,.1)}
+.nb.on{color:var(--t1)}.nb.on .c{background:#fff;color:#111;border-color:#fff}
+main{min-width:0;padding:22px 32px 60px 8px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.topbar h1{font-family:var(--display);font-weight:300;font-size:44px;line-height:1}
+.tr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:13px;transition:background .15s;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.1)}.pill.orange{background:var(--orange);border-color:var(--orange);color:#fff}.pill.small{height:32px;padding:0 12px;font-size:12px}
+.ld{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}
+.page:not(.on){display:none!important}.stack{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px);padding:18px 20px;position:relative;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-h h3{font-weight:500;font-size:15px;display:flex;align-items:center;gap:10px}
+.sub{font-size:12px;color:var(--t3)}
+.ico{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.ico svg{width:17px;height:17px;stroke:var(--t1);fill:none;stroke-width:1.5}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat .k{font-size:12.5px;color:var(--t2)}.stat .v{font-weight:300;font-size:52px;line-height:1.05;margin-top:2px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0}
+.tbl th{font-weight:400;font-size:12px;color:var(--t3);text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);font-size:13.5px}
+.tbl tr:last-child td{border-bottom:0}.tbl tbody tr:hover td{background:rgba(255,255,255,.03)}
+.scroll{overflow-x:auto}.scroll .tbl{min-width:680px}
+.clickrow{cursor:pointer}
+.who{display:flex;align-items:center;gap:10px;font-weight:500}
+.av{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.1);border:1px solid var(--line2)}
+.av.g{background:rgba(0,200,117,.2);color:#5fe3a8;border-color:rgba(0,200,117,.35)}
+.st{display:inline-flex;align-items:center;gap:6px;height:27px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-active,.s-paid,.s-done,.s-on{background:rgba(0,200,117,.16);color:#5fe3a8;border-color:rgba(0,200,117,.3)}
+.s-working,.s-onboarding{background:rgba(253,171,61,.16);color:#ffc46b;border-color:rgba(253,171,61,.3)}
+.s-sent,.s-scheduled{background:rgba(87,155,252,.16);color:#9cc3ff;border-color:rgba(87,155,252,.3)}
+.s-overdue,.s-check,.s-down{background:rgba(226,68,92,.18);color:#ff8597;border-color:rgba(226,68,92,.35)}
+.s-drafted,.s-finished,.s-none{background:rgba(255,255,255,.07);color:var(--t2);border-color:var(--line2)}
+.s-cancelled{color:var(--t3);border-color:var(--line);text-decoration:line-through}
+.prog{display:flex;align-items:center;gap:8px;min-width:100px}.prog .bar{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),var(--amber))}.prog span{font-size:12px;color:var(--t3)}
+.chk{font-size:12.5px;color:var(--t3)}.chk.on{color:#5fe3a8}
+.group-h{display:flex;align-items:center;gap:10px;cursor:pointer;margin:6px 0}
+.group-h svg{width:14px;height:14px;stroke:var(--t2);fill:none;stroke-width:2;transition:transform .15s}
+.group.closed .group-h svg{transform:rotate(-90deg)}.group.closed .group-b{display:none}
+.group-h b{font-weight:500}.group-h span{font-size:12px;color:var(--t3)}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.seg button{height:30px;padding:0 14px;border-radius:999px;font-size:12.5px;color:var(--t2)}.seg button.on{background:#fff;color:#111}
+.kanban{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:12px;overflow-x:auto}
+.col{border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line);padding:12px;min-height:160px}
+.col-h{display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px}.col-h b{font-weight:500;display:flex;align-items:center;gap:8px}.col-h b i{width:8px;height:8px;border-radius:50%}.col-h span{color:var(--t3)}
+.lead{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-size:13px;margin-bottom:8px;cursor:pointer}
+.lead:hover{background:rgba(252,72,0,.14)}.lead .av{width:24px;height:24px;font-size:9px}
+.empty{padding:14px 12px;color:var(--t3);font-size:13px}
+/* KPIs */
+.gauge{display:flex;flex-direction:column;align-items:center;text-align:center}
+.gauge svg{width:100%;max-width:260px}.gauge .pct{font-weight:300;font-size:40px;margin-top:-56px}
+.gauge .t{font-size:13px;margin-top:8px}.gauge .t b{font-weight:500}
+.bars{display:flex;align-items:flex-end;gap:18px;height:170px;padding:0 6px;position:relative;margin-top:10px}
+.bars .b{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.bars .b i{display:block;width:100%;max-width:46px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--amber),var(--orange))}
+.bars .b.fut i{background:rgba(255,255,255,.08)}
+.bars .b small{font-size:11.5px;color:var(--t3)}.bars .b em{font-style:normal;font-size:12px}
+.bars .stk{display:flex;flex-direction:column-reverse;gap:2px;width:100%;max-width:46px;align-items:stretch}.bars .stk i{border-radius:8px}
+.lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--t3)}.lg i{width:8px;height:8px;border-radius:3px;display:inline-block;margin-left:6px}.lg .c1,.bars i.k{background:linear-gradient(180deg,#ff8a3d,#fc4800)}.lg .c2,.bars i.ct{background:rgba(255,176,84,.35)}
+.rev{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rev .rv{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.rev .rs{display:flex;gap:36px;flex-wrap:wrap}.rev .rs div{display:flex;flex-direction:column;gap:4px}.rev .rs b{font-size:20px;font-weight:400}
+/* Team Org */
+.team{position:relative;height:1060px}
+.team svg.w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wire{fill:none}.wire.tw{stroke:rgba(252,72,0,.45);stroke-dasharray:2 5;stroke-width:1.4}.wire.cos{stroke:rgba(95,227,168,.55);stroke-width:1.6}
+.hub{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(460px,40%);z-index:2}
+.hint{font-size:11.5px;color:var(--t3);text-align:center}
+.base{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:100%;bottom:56px;z-index:2;display:flex;align-items:center;gap:16px;padding:16px 28px 16px 20px;border-radius:22px;background:linear-gradient(135deg,rgba(252,72,0,.32),rgba(255,176,84,.12));border:1px solid rgba(252,72,0,.5);box-shadow:0 0 60px rgba(252,72,0,.18)}
+.base:hover{background:linear-gradient(135deg,rgba(252,72,0,.45),rgba(255,176,84,.2))}
+.base .tw,.wf-base .tw{width:44px;height:44px;border-radius:13px;background:#fff;color:#111;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.base b,.wf-base b{display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}.base small,.wf-base small{color:var(--t2);font-size:12px}
+.baselinks{position:absolute;left:50%;transform:translateX(-50%);bottom:0;display:flex;gap:8px;z-index:2}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;cursor:pointer;width:150px;text-align:center}
+.ring{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,rgba(255,255,255,.55),rgba(255,255,255,.08),rgba(255,255,255,.55));transition:transform .2s}
+.node:hover .ring{transform:scale(1.05)}
+.orb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:4px solid #141011}
+.node.chief .orb{box-shadow:0 0 40px rgba(0,200,117,.55)}
+.node b{font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
+.node .role{font-size:12.5px;color:var(--t2);margin-top:-2px}
+/* drawer */
+.dbg{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}.dbg.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(430px,calc(100vw - 24px));border-radius:26px;background:rgba(24,19,20,.97);border:1px solid var(--line2);z-index:71;transform:translateX(110%);transition:transform .25s;display:flex;flex-direction:column;overflow:hidden}
+.drawer.on{transform:none}
+.dr-h{padding:20px 22px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.dr-h .av{width:44px;height:44px;font-size:14px}.dr-h b{display:block;font-size:19px;font-weight:500}.dr-h small{color:var(--t3);font-size:12px}
+.dr-h .x{margin-left:auto;width:32px;height:32px;border-radius:50%;font-size:16px}.dr-h .x:hover{background:rgba(255,255,255,.08)}
+.dr-b{padding:8px 22px 20px;overflow-y:auto;flex:1}
+.dr-f{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}.dr-f:empty{display:none}
+.fld{padding:11px 0;border-bottom:1px solid var(--line)}.fld small{display:block;color:var(--t3);font-size:11.5px;margin-bottom:3px}.fld div{font-size:13.5px;white-space:pre-wrap;word-break:break-word}.fld a{color:var(--amber)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.chip i{width:6px;height:6px;border-radius:50%}
+.cosq{width:100%;min-height:110px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--t1);font-size:14.5px;padding:14px;resize:vertical;margin-top:12px}
+.cosq:focus{outline:none;border-color:rgba(252,72,0,.6)}
+.start{justify-content:center;height:50px;font-size:15px;width:100%;margin-bottom:6px}
+.cosnote{font-size:12.5px;color:var(--t3);line-height:1.5;margin:4px 0 6px}
+.flow{padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--t1)}.flow li::marker{color:var(--t3)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#fff;color:#111;font-size:13px;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:90}#toast.on{opacity:1}
+/* Workflows */
+.wf-scroll{overflow:auto;border-radius:var(--r);max-height:calc(100vh - 110px)}
+.wf{position:relative;width:2120px;height:1380px;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px}
+.wf-w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wf-arrow{fill:none;stroke:rgba(255,255,255,.45);stroke-width:2}
+.wf-stage{position:absolute;font-family:var(--display);font-weight:300;font-size:32px;color:var(--t2)}
+.wf-g{position:absolute;border-radius:24px;padding:16px 20px 18px;border:1px solid;z-index:2}
+.wf-h{display:flex;align-items:center;gap:10px;margin-bottom:18px;cursor:pointer}
+.wf-h .o{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;padding:7px;flex:none}.wf-h .o svg{width:20px;height:20px}
+.wf-h b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}.wf-h small{color:var(--t2);font-size:12px}
+.wf-h:hover b{text-decoration:underline;text-underline-offset:4px}
+.wf-steps{display:flex;gap:34px;align-items:flex-start}
+.wf-s{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px}
+.wf-s .t{width:72px;height:64px;border-radius:14px;background:#272022;border:1px solid var(--line2);display:grid;place-items:center}
+.wf-s .t svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wf-s span{font-size:11.5px;line-height:1.3}
+.wf-s+.wf-s::before{content:"";position:absolute;right:calc(100% - 6px);top:31px;width:46px;border-top:2px solid rgba(255,255,255,.35)}
+.wf-s+.wf-s::after{content:"";position:absolute;left:0;top:27px;border:5px solid transparent;border-left:7px solid rgba(255,255,255,.55)}
+.wf-tools{display:flex;gap:8px;margin-top:20px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.16);flex-wrap:wrap}
+.wf-tool{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font-size:12px;color:var(--t2)}.wf-tool:hover{color:var(--t1);background:rgba(255,255,255,.1)}
+.wf-tl{position:absolute;transform:translate(-50%,-50%);font-size:12px;padding:5px 11px;border-radius:999px;background:#1d1718;border:1px solid var(--line2);white-space:nowrap;z-index:3}
+.wf-base{position:absolute;left:40px;width:2040px;top:1290px;display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:22px;background:linear-gradient(135deg,rgba(252,72,0,.3),rgba(255,176,84,.12));border:1px solid rgba(252,72,0,.5);z-index:2}
+/* Foundations */
+.brain{position:relative;height:560px;border-radius:16px;background:radial-gradient(60% 60% at 50% 45%,rgba(252,72,0,.08),transparent 70%)}.brain svg{width:100%;height:100%;display:block}
+.be{stroke:rgba(255,255,255,.13);stroke-width:1;transition:opacity .2s}.bn{cursor:pointer;transition:opacity .2s}.bn text{font-size:11px;fill:rgba(246,241,236,.72);pointer-events:none}.bn.big text{font-size:13px;font-weight:600;fill:#f6f1ec}
+.brain.hov .be,.brain.hov .bn{opacity:.12}.brain.hov .be.on{opacity:1;stroke:rgba(255,176,84,.7)}.brain.hov .bn.on{opacity:1}
+.tree a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;font-size:13.5px}
+.tree a:hover{background:rgba(255,255,255,.06)}.tree a small{margin-left:8px;color:var(--t3);font-size:11.5px}
+.tree .fd,.tree .nd{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}.tree .fd{background:rgba(255,176,84,.14);color:var(--amber)}.tree .fd svg,.tree .nd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.tree .nd{background:rgba(255,255,255,.08);color:var(--t1)}
+.tree .in{margin-left:28px;position:relative}.tree .in::before{content:"";position:absolute;left:-12px;top:-6px;bottom:50%;width:10px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);border-bottom-left-radius:6px}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(252,72,0,.15)}
+.sec{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.sec:last-child{border-bottom:0}
+.sec div{flex:1}.sec b{display:block;font-weight:500;font-size:13.5px}.sec small{color:var(--t3);font-size:12px}
+/* SOPHIA */
+.soph{display:flex;flex-direction:column;align-items:center;gap:24px;padding:16px 0}
+.soph p.tag{font-family:var(--display);font-style:italic;font-size:20px;color:var(--t2);text-align:center}
+.doors{width:100%;max-width:820px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.door{position:relative;overflow:hidden;min-height:250px;border-radius:28px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;border:1px solid var(--line);transition:transform .2s}
+.door:hover{transform:translateY(-4px)}
+.door::before{content:"";position:absolute;inset:-30%;filter:blur(40px);z-index:0}
+.door>*{position:relative;z-index:1}
+.door.d1::before{background:radial-gradient(circle at 40% 60%,#00c875,transparent 55%),radial-gradient(circle at 80% 20%,#ffd36b,transparent 50%)}
+.door.d2::before{background:radial-gradient(circle at 30% 40%,#fc4800,transparent 55%),radial-gradient(circle at 75% 70%,#7b61ff,transparent 50%)}
+.door .k{font-size:12.5px;opacity:.85}.door .dt{font-size:32px;font-weight:500}
+.door .go{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center}
+@media (max-width:1000px){.g3{grid-template-columns:1fr}.team{height:auto;display:flex;flex-direction:column;gap:16px}.team svg.w{display:none}.hub{position:static;transform:none;width:100%}.base,.baselinks{position:static;transform:none;width:auto;flex-wrap:wrap;justify-content:center}.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.node{position:static;transform:none;width:auto;min-width:0}.doors{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:1fr}aside{position:fixed;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:rgba(15,12,13,.9);backdrop-filter:blur(20px);border-top:1px solid var(--line)}.logo{display:none}.nb{width:auto}.nb .c{width:40px;height:40px}main{padding:18px 16px 110px}.topbar h1{font-size:34px}.g2{grid-template-columns:1fr 1fr}#p-foundations .g2{grid-template-columns:1fr}.nodes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.node .role{font-size:11.5px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">∞</div>
+  <a class="nb" href="#clients" data-p="clients"><span class="c"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.6.1 4.6 1.8 5.3 4.4"/></svg></span>Clients</a>
+  <a class="nb" href="#kpis" data-p="kpis"><span class="c"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>KPIs</a>
+  <a class="nb" href="#team" data-p="team"><span class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l3.8 3.8M18 6.5l-3.8 3.8M6 17.5l3.8-3.8M18 17.5l-3.8-3.8"/></svg></span>Team Org</a>
+  <a class="nb" href="#workflows" data-p="workflows"><span class="c"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/></svg></span>Workflows</a>
+  <a class="nb" href="#foundations" data-p="foundations"><span class="c"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-6h4v6"/></svg></span>Foundations</a>
+  <a class="nb" href="#sophia" data-p="sophia"><span class="c"><svg viewBox="0 0 24 24"><path d="M6.5 8.5c-2.5 0-4 1.6-4 3.5s1.5 3.5 4 3.5c3.5 0 7.5-7 11-7 2.5 0 4 1.6 4 3.5s-1.5 3.5-4 3.5c-3.5 0-7.5-7-11-7z"/></svg></span>SOPHIA</a>
+</aside>
+<main>
+<div class="topbar"><h1 id="title">Clients</h1><div class="tr"><span class="pill"><span class="ld" id="ld"></span><span id="lt">Loading from Notion</span></span></div></div>
+
+<section class="page stack" id="p-clients">
+  <div class="g2">
+    <div class="card stat"><div class="k">Active clients</div><div class="v num" id="k-act">0</div></div>
+    <div class="card stat"><div class="k">On SOPHIA</div><div class="v num" id="k-soph">0</div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span>Active clients</h3><a class="pill small" href="https://app.notion.com/p/227f87ca35408137b2edc7cae299550a" target="_blank" rel="noopener">Notion ↗</a></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th style="width:28%">Client</th><th>Status</th><th>Package</th><th>Next session</th><th>Sessions</th><th>Owing</th><th>SOPHIA</th></tr></thead><tbody id="t-act"></tbody></table></div>
+    <div class="group closed" style="margin-top:12px"><div class="group-h"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><b>Past clients</b><span id="gc-past"></span></div>
+      <div class="group-b scroll"><table class="tbl"><thead><tr><th style="width:28%">Client</th><th>Status</th><th>Package</th><th>Started</th></tr></thead><tbody id="t-past"></tbody></table></div></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg></span>Pipeline</h3><div class="seg" id="pv"><button data-v="b" class="on">Board</button><button data-v="t">Table</button></div></div>
+    <div id="pb" class="kanban"></div>
+    <div id="pt" class="scroll" hidden><table class="tbl"><thead><tr><th style="width:40%">Lead</th><th>Trust gate</th><th>Email</th></tr></thead><tbody id="t-leads"></tbody></table></div>
+  </div>
+</section>
+
+<section class="page stack" id="p-kpis">
+  <div class="g3">
+    <div class="card gauge"><div class="card-h" style="width:100%"><span class="sub"><span id="g1-name">This month</span> · Coaching</span><span class="sub">Target $5K</span></div><svg viewBox="0 0 240 140" id="g1"></svg><div class="pct num" id="g1p">0%</div><div class="t"><b id="g1v">$0</b> of $5,000</div></div>
+    <div class="card gauge"><div class="card-h" style="width:100%"><span class="sub">Q4 2026 · Coaching</span><span class="sub">Target $15K</span></div><svg viewBox="0 0 240 140" id="g2"></svg><div class="pct num" id="g2p">0%</div><div class="t"><b id="g2v">$0</b> of $15,000</div></div>
+    <div class="card"><div class="card-h"><span class="sub">Collected by month</span><span class="lg"><i class="c1"></i>Coaching <i class="c2"></i>Contracts</span></div><div class="bars" id="bars"></div></div>
+  </div>
+  <div class="card rev"><div><span class="sub">Total collected · Q4 2026</span><div class="rv num" id="rvT">$0</div></div><div class="rs"><div><span class="sub">Leadership contracts</span><b class="num" id="rvC">$0</b></div><div><span class="sub">Coaching</span><b class="num" id="rvK">$0</b></div><div><span class="sub" id="rvMn">This month</span><b class="num" id="rvM">$0</b></div></div></div>
+  <div class="card">
+    <div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/></svg></span>Invoices</h3><a class="pill small" href="https://app.notion.com/p/8b8abcae6fec4f7e8e1b42f09bd92ab8" target="_blank" rel="noopener">Notion ↗</a></div>
+    <div id="inv" class="stack" style="gap:8px"></div>
+  </div>
+</section>
+
+<section class="page" id="p-team">
+  <div class="team" id="team">
+    <svg class="w" id="wires"></svg>
+    <div class="hub"><div class="hint">Click an agent to open a chat with them in Claude.</div></div>
+    <a class="base" id="base" href="https://app.notion.com/p/33ff87ca354081aa8339d9902dcf0583" target="_blank" rel="noopener"><span class="tw">DT</span><div><b>Digital twin ↗</b><small>The base. Every agent reads this first.</small></div></a>
+    <div class="baselinks"><a class="pill small" href="https://app.notion.com/p/42af87ca3540810d89d7e6c0e686b73c" target="_blank" rel="noopener">Agent skills ↗</a><a class="pill small" href="https://app.notion.com/p/42af87ca354081b3a2d8c5cb363f60de" target="_blank" rel="noopener">Team Rules ↗</a></div>
+    <div class="nodes" id="nodes"></div>
+  </div>
+</section>
+
+<section class="page" id="p-workflows"><div class="card" style="padding:0"><div class="wf-scroll"><div class="wf" id="wf"><svg class="wf-w" id="wfw"></svg></div></div></div></section>
+
+<section class="page stack" id="p-foundations">
+  <div class="card"><div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="4" cy="6" r="1.8"/><circle cx="19" cy="5" r="1.8"/><circle cx="5" cy="19" r="1.8"/><circle cx="20" cy="18" r="1.8"/><path d="M10 11L5.5 7M14 11l3.5-4.5M10.5 14l-4 3.5M14 13.5l4.5 3.5"/></svg></span>Digital brain</h3><span class="sub">How everything connects. Hover to trace, click to open.</span></div><div class="brain" id="brain"></div></div>
+  <div class="g2">
+    <div class="card"><div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg></span>Where things live</h3></div><div class="tree" id="tree"></div></div>
+    <div class="card"><div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>Security</h3></div><div id="secl"></div></div>
+  </div>
+  <div class="card"><div class="card-h"><h3><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l3.8 3.8M18 17.5l-3.8-3.8"/></svg></span>How agents link to everything</h3></div><div class="scroll"><table class="tbl mx" id="mx"></table></div></div>
+</section>
+
+<section class="page" id="p-sophia">
+  <div class="soph">
+    <p class="tag">AI Coaching Integration Technology</p>
+    <div class="doors">
+      <a class="door d1" href="https://themikeymethod-sophia-app.vercel.app" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">What clients see</div><div class="dt">Client side</div></a>
+      <a class="door d2" href="https://themikeymethod-sophia-app.vercel.app/coach" target="_blank" rel="noopener"><span class="go">↗</span><div class="k">Your coach view</div><div class="dt">My side</div></a>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<div class="dbg" id="dbg"></div>
+<aside class="drawer" id="drawer"><div class="dr-h"><span class="av" id="drAv"></span><div><b id="drT"></b><small id="drS"></small></div><button class="x" id="drX" aria-label="Close">✕</button></div><div class="dr-b" id="drB"></div><div class="dr-f" id="drF"></div></aside>
+<div id="toast"></div>
+<script>
+(function(){
+"use strict";
+/* ---------- data (live from Notion through /api/notion) ---------- */
+var S={clients:[],invoices:[]};
+var NP="https://app.notion.com/p/";
+var HQ_URL=location.origin;
+
+/* ---------- agents (gods) ---------- */
+var ICONS={star:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 8.3l5-.7z"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5c-2.5 0-4 1.6-4 3.5s1.5 3.5 4 3.5c3.5 0 7.5-7 11-7 2.5 0 4 1.6 4 3.5s-1.5 3.5-4 3.5c-3.5 0-7.5-7-11-7z"/></svg>',
+ laurel:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M24 40c-9-3-14-11-13-22"/><path d="M24 40c9-3 14-11 13-22"/><path d="M13 22c-3 0-5-2-5-5 3 0 5 2 5 5zM12 29c-3 1-6 0-7-3 3-1 6 0 7 3zM15 35c-2 2-5 2-7 0 2-2 5-2 7 0zM35 22c3 0 5-2 5-5-3 0-5 2-5 5zM36 29c3 1 6 0 7-3-3-1-6 0-7 3zM33 35c2 2 5 2 7 0-2-2-5-2-7 0z" fill="#fff" stroke="none"/></svg>',
+ sun:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="24" cy="24" r="8" fill="#fff"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg>',
+ owl:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 12l4 4h12l4-4v20c0 6-5 9-10 9s-10-3-10-9z"/><circle cx="19" cy="23" r="4" fill="#fff"/><circle cx="29" cy="23" r="4" fill="#fff"/><path d="M22 30l2 3 2-3"/></svg>',
+ bolt:'<svg viewBox="0 0 48 48"><path d="M27 5L12 27h10l-3 16 17-24H26z" fill="#fff"/></svg>',
+ mem:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h18l6 6v26H12z"/><path d="M30 8v6h6M18 22h12M18 28h12M18 34h8"/></svg>',
+ wing:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v34"/><circle cx="24" cy="8" r="3" fill="#fff"/><path d="M24 14c-6-6-14-5-18-2 5 1 9 3 12 6M24 14c6-6 14-5 18-2-5 1-9 3-12 6"/><path d="M24 22c-5 2-5 7 0 9s5 7 0 9M24 22c5 2 5 7 0 9s-5 7 0 9"/></svg>'};
+var SRC={twin:{n:"Digital twin",c:"#fc4800",u:NP+"33ff87ca354081aa8339d9902dcf0583"},crm:{n:"Notion CRM",c:"#f6f1ec",u:NP+"227f87ca35408125a28ef45034f95baf"},drive:{n:"Google Drive",c:"#ffd36b",u:"https://drive.google.com/drive/folders/1q0EM3GbZHdBNaz_TZBanlsQMSZOhtAss"},gmail:{n:"Gmail",c:"#ff8597",u:"https://mail.google.com/mail/u/0/#drafts"},cal:{n:"Calendar",c:"#9cc3ff",u:"https://calendar.google.com/"},granola:{n:"Granola",c:"#5fe3a8",u:"https://notes.granola.ai/"},resend:{n:"Resend",c:"#cf9ff5",u:"https://resend.com/broadcasts"},canva:{n:"Canva",c:"#7fd8ff",u:"https://www.canva.com/"},gamma:{n:"Gamma",c:"#b48cff",u:"https://gamma.app/"}};
+var CHIEF={id:"Hermes",role:"Chief of Staff · HQ and skill updates",icon:"star",g:"linear-gradient(135deg,#00a86b,#5fe3a8)",x:50,y:6,skill:"chief-of-staff",src:["twin","crm"]};
+var AGENTS=[
+ {id:"VICTORIA",role:"Sales coach",icon:"laurel",g:"linear-gradient(135deg,#fc4800,#ff9d5c)",skill:"victoria-call-feedback + innersystems-sales-engine",src:["twin","crm","gmail","cal","granola"],folder:"02 Leads and Sales",job:"Qualifies leads, drafts outreach and follow-ups, preps discovery calls. Always ends with one direct ask.",x:24,y:17},
+ {id:"Apollo",role:"Content ideas and posting",icon:"sun",g:"linear-gradient(135deg,#f59e0b,#ffd36b)",skill:"mikey-content-skill + niche-hook-scout",src:["twin","drive","canva"],folder:"04 Content",job:"Reel scripts, captions, carousels and hooks for Instagram and LinkedIn, in your voice.",x:91,y:47},
+ {id:"Athena",role:"Copywriting & design",icon:"owl",g:"linear-gradient(135deg,#7b61ff,#c4b5fd)",skill:"copywriting + frontend-design",src:["twin","drive","canva","gamma"],folder:"06 Offers and Workshops",job:"Website, workshop landing pages and offer copy, run through the coach's 8 rules. Builds decks, one-pagers and pages in Gamma.",x:78,y:77},
+ {id:"Zeus",role:"Newsletter & email list",icon:"bolt",g:"linear-gradient(135deg,#2563eb,#7dd3fc)",skill:"zeus-newsletter",src:["twin","crm","resend","gmail"],folder:"Notion: Weekly Emails",job:"The fortnightly email and your list. Sends warm leads to VICTORIA.",x:22,y:77},
+ {id:"SOPHIA",proj:"https://themikeymethod-sophia-app.vercel.app/coach",projName:"SOPHIA app",role:"Client coach",icon:"eye",g:"linear-gradient(135deg,#db2777,#f9a8d4)",skill:"infinity-state",src:["twin","granola"],folder:"07 SOPHIA",job:"Your clients' coach between sessions. Onboarding, ask-SOPHIA chat and daily nudges from their last call with you.",x:76,y:17},
+ {id:"Mercury",role:"Client onboarding & invoicing",icon:"wing",g:"linear-gradient(135deg,#e2445c,#ff8597)",skill:"coaching-client-admin",src:["twin","crm","gmail","cal","drive","granola"],folder:"01 Clients",job:"Onboarding, sessions, client messages, invoices and receipts. Drafts only. Main home is Grok Bot.",x:9,y:47},
+ {id:"Mnemosyne",role:"Memory & digital twin",icon:"mem",g:"linear-gradient(135deg,#64748b,#cbd5e1)",skill:"mnemosyne-digital-twin",src:["twin","crm"],folder:"Notion: Digital Twin",job:"Keeps your digital twin current and checks every agent's skill for drift each Sunday.",x:50,y:77}
+];
+var SKILL_URL={"chief-of-staff":NP+"42af87ca354081b19fc9cecefd761712","victoria-call-feedback":NP+"42af87ca35408185b32deea922b01657","innersystems-sales-engine":NP+"42af87ca354081a69d3ef7bf81409fbd","infinity-state":NP+"42af87ca354081308427e31b42245e2d","coaching-client-admin":NP+"42af87ca3540810fbcd3ed603dc670a3","mikey-content-skill":NP+"42af87ca354081749533cc2595c93359","niche-hook-scout":NP+"42af87ca354081b99987ca73a71f96ee","zeus-newsletter":NP+"42af87ca354081c2aae9c0104068afa9","copywriting":NP+"42af87ca35408142b795e71359bbea19","frontend-design":NP+"42af87ca354081b08ccdc995d56f5025","mnemosyne-digital-twin":NP+"42af87ca35408183a1eae8e20affd2fb"};
+var FLOW={
+ Hermes:["You ask for a change to HQ or to an agent","Reads HQ or the agent's skill first","Changes only what you asked","Checks it against the Team Rules","Tells you in 2 lines what changed"],
+ VICTORIA:["Reads your digital twin and the lead in the Notion CRM","Qualifies the lead and preps discovery calls","Drafts outreach and follow-ups","After a call, pulls it from Granola and gives 3 pieces of feedback","Every output ends with one clear next step"],
+ Apollo:["Reads your digital twin and ideal client","Checks what hooks are working right now","Writes reel scripts, captions, carousels and hooks in your voice","Saves them to Drive: 04 Content","Never posts anything"],
+ Athena:["Reads your digital twin, ideal client and offer","Writes or rewrites the copy","Runs it through the coach's 8 rules and your house rules","Builds the website, workshop pages, decks and one-pagers in Gamma or Canva","Saves to Drive: 06 Offers and Workshops. Never publishes"],
+ Zeus:["Thursday: drafts the fortnightly email","Sunday: safety check before it goes out","Tuesday: results, and warm leads to VICTORIA","Resend broadcasts stay as drafts until you say yes"],
+ Mercury:["New client: welcome email, agreement to sign and a Drive folder","Books sessions in both calendars","Monday and Friday client check-in messages","Invoices, receipts and overdue money","Keeps the Notion CRM up to date. Drafts only"],
+ Mnemosyne:["Daily: checks your digital twin is current","Weekly: a deeper refresh of the twin","Sunday: checks every agent's skill for drift","Copies skill changes across only after your yes"]};
+
+/* ---------- helpers ---------- */
+function $(i){return document.getElementById(i);}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function clean(s){return s==null?"":String(s).replace(/\\(.)/g,"$1").trim();}
+function yes(v){return v===true||v==="__YES__";}
+function idOf(s){var m=String(s||"").replace(/-/g,"").match(/[0-9a-f]{32}(?=[^0-9a-f]*$)/);return m?m[0]:null;}
+function safeUrl(u){u=clean(u);return (u.indexOf("https://")===0||u.indexOf("claude://")===0)?u:null;}
+function ini(n){n=clean(n);var p=n.split(/\s+/).filter(Boolean);return ((p[0]||"?")[0]+(p[1]?p[1][0]:(p[0]||"")[1]||"")).toUpperCase();}
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function pd(s){if(!s)return null;var d=new Date(String(s).replace(" ","T"));return isNaN(d)?null:d;}
+function fd(d,t){if(!d)return "";var s=DOW[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];if(t&&(d.getHours()||d.getMinutes())){var h=d.getHours(),m=d.getMinutes();s+=", "+((h%12)||12)+(m?":"+String(m).padStart(2,"0"):"")+(h<12?"am":"pm");}return s;}
+function money(n){return "$"+Number(n||0).toLocaleString("en-AU",{maximumFractionDigits:0});}
+function owes(s){s=clean(s);return !!s&&!/^\$?0(\.00)?\b/.test(s);}
+function stc(s){return "st s-"+String(s||"none").toLowerCase().replace(/[^a-z]/g,"");}
+function link(text,url,cls){var u=safeUrl(url);var a=el(u?"a":"span",cls,text);if(u){a.href=u;if(u.indexOf("claude://")!==0){a.target="_blank";a.rel="noopener";}}return a;}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove("on");},2200);}
+function copyText(t){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).catch(function(){});}}catch(e){}}
+function bx(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function hexOf(g){var m=String(g).match(/#[0-9a-f]{6}/i);return m?m[0]:"#888888";}
+function agentById(id){return AGENTS.filter(function(a){return a.id===id;})[0]||null;}
+var now=new Date();
+
+/* ---------- nav ---------- */
+var TITLES={clients:"Clients",kpis:"KPIs",team:"Team Org",workflows:"Workflows",foundations:"Foundations",sophia:"SOPHIA"};
+function route(){var p=(location.hash||"#clients").slice(1);if(!TITLES[p])p="clients";document.querySelectorAll(".page").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p);});document.querySelectorAll(".nb").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===p);});$("title").textContent=TITLES[p];window.scrollTo(0,0);if(p==="team")drawWires();if(p==="workflows")drawWF();if(p==="foundations")renderBrain();}
+window.addEventListener("hashchange",route);
+document.addEventListener("click",function(e){var g=e.target.closest(".group-h");if(g)g.parentNode.classList.toggle("closed");});
+
+/* ---------- drawer ---------- */
+var ORDER=["Status","Trust Gate","Package","date:Next Session:start","Sessions Done","Sessions Total","($) Amount Owing","Paid","Signed Up","Current Intention","Contact Email","Phone","Client Folder","date:Start Date:start","SOPHIA Onboarded","Agreement Signed","Amount","GST","date:Issue Date:start","date:Due Date:start","date:Paid Date:start","Method","Description","Receipt Sent","PDF","Notes"];
+var HIDE={url:1,Name:1,Invoice:1,Client:1};
+function fmtVal(k,v){if(v==null||v==="")return null;if(v==="__NO__")return "No";if(v==="__YES__")return "Yes";if(/^date:/.test(k)){var d=pd(v);return d?fd(d,true):v;}if(typeof v==="number")return /Amount|GST/.test(k)?money(v):String(v);if(Array.isArray(v))return null;var t=clean(v);return t||null;}
+function fld(label,content){var f=el("div","fld");f.appendChild(el("small",null,label));var d=el("div");if(typeof content==="string")d.textContent=content;else d.appendChild(content);f.appendChild(d);return f;}
+function openDrawer(head,sub,av,avStyle,body,foot){$("drT").textContent=head;$("drS").textContent=sub||"";var a=$("drAv");a.className="av";a.innerHTML="";a.removeAttribute("style");if(avStyle){a.style.cssText=avStyle;a.innerHTML=av;}else a.textContent=av;
+  var b=$("drB");b.textContent="";body.forEach(function(x){b.appendChild(x);});var f=$("drF");f.textContent="";foot.forEach(function(x){f.appendChild(x);});$("drawer").classList.add("on");$("dbg").classList.add("on");}
+function closeDrawer(){$("drawer").classList.remove("on");$("dbg").classList.remove("on");}
+$("drX").addEventListener("click",closeDrawer);$("dbg").addEventListener("click",closeDrawer);document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer();});
+function openRecord(row,kind){var name=clean(row.Name||row.Invoice||"Record");var body=[];
+  var keys=ORDER.filter(function(k){return k in row;}).concat(Object.keys(row).filter(function(k){return ORDER.indexOf(k)<0&&!HIDE[k]&&k.charAt(0)!=="_";}));
+  keys.forEach(function(k){var v=fmtVal(k,row[k]);if(v==null)return;var u=safeUrl(v);body.push(fld(k.replace(/^date:(.*):start$/,"$1").replace(/^\(\$\) /,""),u?link(/drive\.google/.test(u)?"Open folder ↗":u.replace(/^https:\/\//,""),u):v));});
+  if(!body.length)body.push(el("div","empty","No details yet."));
+  var foot=[link("Edit in Notion ↗",row.url,"pill orange small")];
+  openDrawer(name,kind==="invoice"?((row._c?row._c+" · ":"")+(row.Status||"")+" · "+money(row.Amount)):(row.Status||row["Trust Gate"]||""),ini(name),null,body,foot);}
+function rowClick(tr,row,kind){tr.classList.add("clickrow");tr.addEventListener("click",function(e){if(e.target.closest("a,button"))return;openRecord(row,kind);});}
+
+/* ---------- CLIENTS ---------- */
+function active(){return S.clients.filter(function(c){return ["Active","Onboarding","Signed","Paused"].indexOf(c.Status)>-1;});}
+function past(){return S.clients.filter(function(c){return c.Status==="Finished";});}
+function leads(){return S.clients.filter(function(c){return !c.Status&&clean(c.Name)&&c["Trust Gate"]&&c["Trust Gate"]!=="CLIENT!";});}
+function nameById(id){var c=S.clients.find(function(x){return idOf(x.url)===id;});return c?clean(c.Name):"";}
+function invs(){return S.invoices.map(function(i){var ids=String(JSON.stringify(i.Client||"")).replace(/-/g,"").match(/[0-9a-f]{32}/g)||[];var n=ids.map(nameById).filter(Boolean)[0]||clean(i.Description).split(":")[0];return Object.assign({},i,{_c:n});});}
+var GATES=[["1. Attention","#a8a29e"],["2. Interest","#579bfc"],["3. Desire","#a25ddc"],["4. Trust","#fdab3d"],["5. Action","#fc4800"],["6. Advocacy","#00c875"]];
+$("pv").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;this.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});var t=b.getAttribute("data-v")==="t";$("pb").hidden=t;$("pt").hidden=!t;});
+function renderClients(){
+  var act=active(),ld=leads();$("k-act").textContent=act.length;$("k-soph").textContent=act.filter(function(c){return yes(c["SOPHIA Onboarded"]);}).length;
+  var tb=$("t-act");tb.textContent="";
+  act.forEach(function(c){var tr=el("tr");var t1=el("td");var w=el("div","who");w.appendChild(el("span","av g",ini(c.Name)));w.appendChild(el("span",null,clean(c.Name)));t1.appendChild(w);tr.appendChild(t1);
+    var t2=el("td");t2.appendChild(el("span",stc(c.Status),c.Status));tr.appendChild(t2);tr.appendChild(el("td",clean(c.Package)?"":"muted",clean(c.Package)||"Not set"));
+    var d=pd(c["date:Next Session:start"]);tr.appendChild(el("td",(!d||d<now)?"warn":"",d?(d<now?fd(d)+" · rebook":fd(d,true)):"Not booked"));
+    var dn=Number(c["Sessions Done"]||0),tot=Number(c["Sessions Total"]||0);var t5=el("td");var pg=el("div","prog");var b=el("div","bar");var f=el("i");f.style.width=(tot?Math.min(100,dn/tot*100):Math.min(100,dn*12.5))+"%";b.appendChild(f);pg.appendChild(b);pg.appendChild(el("span",null,dn+(tot?" / "+tot:"")));t5.appendChild(pg);tr.appendChild(t5);
+    var o=clean(c["($) Amount Owing"]);tr.appendChild(el("td",owes(o)?"warn":"muted",owes(o)?o.split(" (")[0].replace(/\.00/,"").replace(/ inc GST/i,""):"Nothing"));
+    var t7=el("td");t7.appendChild(el("span","chk"+(yes(c["SOPHIA Onboarded"])?" on":""),yes(c["SOPHIA Onboarded"])?"● On":"Not yet"));tr.appendChild(t7);rowClick(tr,c,"client");tb.appendChild(tr);});
+  if(!act.length)tb.innerHTML='<tr><td colspan="7" class="empty">No active clients loaded yet.</td></tr>';
+  var tp=$("t-past");tp.textContent="";$("gc-past").textContent=past().length;
+  past().forEach(function(c){var tr=el("tr");var t1=el("td");var w=el("div","who");w.appendChild(el("span","av",ini(c.Name)));w.appendChild(el("span",null,clean(c.Name)));t1.appendChild(w);tr.appendChild(t1);var t2=el("td");t2.appendChild(el("span",stc(c.Status),c.Status));tr.appendChild(t2);tr.appendChild(el("td","",clean(c.Package)));tr.appendChild(el("td","",fd(pd(c["date:Start Date:start"]))));rowClick(tr,c,"client");tp.appendChild(tr);});
+  var kb=$("pb");kb.textContent="";
+  GATES.forEach(function(g){var items=ld.filter(function(l){return l["Trust Gate"]===g[0];});var col=el("div","col");var h=el("div","col-h");var b=el("b");var dot=el("i");dot.style.background=g[1];b.appendChild(dot);b.appendChild(document.createTextNode(g[0].replace(/^\d\. /,"")));h.appendChild(b);h.appendChild(el("span",null,items.length));col.appendChild(h);
+    items.forEach(function(l){var a=el("div","lead");a.appendChild(el("span","av",ini(l.Name)));a.appendChild(el("span",null,clean(l.Name)));a.addEventListener("click",function(){openRecord(l,"lead");});col.appendChild(a);});kb.appendChild(col);});
+  var tl=$("t-leads");tl.textContent="";ld.slice().sort(function(a,b){return String(b["Trust Gate"]).localeCompare(String(a["Trust Gate"]));}).forEach(function(l){var tr=el("tr");var t1=el("td");var w=el("div","who");w.appendChild(el("span","av",ini(l.Name)));w.appendChild(el("span",null,clean(l.Name)));t1.appendChild(w);tr.appendChild(t1);var t2=el("td");t2.appendChild(el("span","st s-none",String(l["Trust Gate"]).replace(/^\d\. /,"")));tr.appendChild(t2);tr.appendChild(el("td","muted",clean(l["Contact Email"])));rowClick(tr,l,"lead");tl.appendChild(tr);});
+  if($("p-foundations").classList.contains("on"))renderBrain();
+}
+
+/* ---------- KPIs ---------- */
+function gauge(id,pct){var svg=$(id),cx=120,cy=125,r=100,o="";for(var i=0;i<=40;i++){var a=Math.PI*(1-i/40),on=i/40<=pct&&pct>0;o+='<line x1="'+(cx+Math.cos(a)*(r-14)).toFixed(1)+'" y1="'+(cy-Math.sin(a)*(r-14)).toFixed(1)+'" x2="'+(cx+Math.cos(a)*r).toFixed(1)+'" y2="'+(cy-Math.sin(a)*r).toFixed(1)+'" stroke="'+(on?"#fc4800":"rgba(255,255,255,.2)")+'" stroke-width="3" stroke-linecap="round"/>';}svg.innerHTML=o;}
+function paidMonth(i){return String(i["date:Paid Date:start"]||i["date:Due Date:start"]||"").slice(0,7);}
+var CONTRACT={"2026-10":12500,"2026-11":12500};
+function renderKPIs(){
+  var all=invs(),paid=all.filter(function(i){return i.Status==="Paid";});
+  var ym=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+  var sumM=function(m){return paid.filter(function(i){return paidMonth(i)===m;}).reduce(function(s,i){return s+Number(i.Amount||0);},0);};
+  var mVal=sumM(ym);$("g1-name").textContent=MON[now.getMonth()]+" "+now.getFullYear();$("g1v").textContent=money(mVal);$("g1p").textContent=Math.round(Math.min(1,mVal/5000)*100)+"%";gauge("g1",Math.min(1,mVal/5000));
+  var q=["2026-10","2026-11","2026-12"],qVal=q.reduce(function(s,m){return s+sumM(m);},0);$("g2v").textContent=money(qVal);$("g2p").textContent=Math.round(Math.min(1,qVal/15000)*100)+"%";gauge("g2",Math.min(1,qVal/15000));
+  var bars=$("bars");bars.textContent="";var tot=function(m){return sumM(m)+(CONTRACT[m]||0);};var max=Math.max(6000,Math.max.apply(null,q.map(tot)));var H=110;
+  q.forEach(function(m){var k=sumM(m),c=CONTRACT[m]||0,v=k+c;var b=el("div","b"+(m>ym?" fut":""));b.appendChild(el("em","num",v?money(v):""));var s=el("div","stk");
+    if(k){var i1=el("i","k");i1.style.height=Math.max(4,(k/max)*H)+"px";s.appendChild(i1);}if(c){var i2=el("i","ct");i2.style.height=(c/max)*H+"px";s.appendChild(i2);}if(!v){var i0=el("i");i0.style.height="6px";s.appendChild(i0);}
+    b.appendChild(s);b.appendChild(el("small",null,MON[Number(m.slice(5))-1]));bars.appendChild(b);});
+  var cQ=q.reduce(function(s,m){return s+(CONTRACT[m]||0);},0);$("rvT").textContent=money(cQ+qVal);$("rvC").textContent=money(cQ);$("rvK").textContent=money(qVal);$("rvMn").textContent=MON[now.getMonth()]+" total";$("rvM").textContent=money(tot(ym));
+  var wrap=$("inv");wrap.textContent="";
+  var open=all.filter(function(i){return ["Drafted","Sent","Overdue"].indexOf(i.Status)>-1;});
+  [["Needs action",open,false],["Paid",paid,false],["Cancelled",all.filter(function(i){return i.Status==="Cancelled";}),true]].forEach(function(g){
+    if(!g[1].length&&g[0]==="Needs action"){wrap.appendChild(el("div","empty","Nothing needs action."));return;}if(!g[1].length)return;
+    var grp=el("div","group"+(g[2]?" closed":""));var gh=el("div","group-h");gh.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';gh.appendChild(el("b",null,g[0]));gh.appendChild(el("span",null,g[1].length));grp.appendChild(gh);
+    var body=el("div","group-b scroll");var t=el("table","tbl");t.innerHTML="<thead><tr><th style='width:18%'>Invoice</th><th style='width:24%'>Client</th><th>Status</th><th>Amount</th><th>Due</th></tr></thead>";var tb=el("tbody");
+    g[1].forEach(function(i){var tr=el("tr");tr.appendChild(el("td","",clean(i.Invoice)));var t2=el("td");var w=el("div","who");w.appendChild(el("span","av",ini(i._c)));w.appendChild(el("span",null,i._c));t2.appendChild(w);tr.appendChild(t2);
+      var d=pd(i["date:Due Date:start"]);var lt=open.indexOf(i)>-1&&d&&d<now;var t3=el("td");t3.appendChild(el("span",stc(lt?"Overdue":i.Status),lt?"Late":i.Status));tr.appendChild(t3);tr.appendChild(el("td","num",money(i.Amount)));tr.appendChild(el("td",lt?"warn":"",fd(d)));rowClick(tr,i,"invoice");tb.appendChild(tr);});
+    t.appendChild(tb);body.appendChild(t);grp.appendChild(body);wrap.appendChild(grp);});
+}
+
+/* ---------- TEAM ORG ---------- */
+var NOTION_SKILLS="My agent skills live in Notion on the 'Infinity State HQ Skills' page. If a skill isn't loaded here, read it from that page first, and follow the 'Team Rules' page there. Drafts only.";
+function teamList(){return AGENTS.filter(function(a){return !a.projName;}).map(function(a){return "- "+a.id+" ("+a.role+"): use the "+a.skill+" skill";}).join("\n");}
+function agentStart(a){return a.id+": new task\n\nUse my "+a.id+" agent ("+a.role.toLowerCase()+"). Use the "+a.skill+" skill and read my digital twin first. "+NOTION_SKILLS+"\n\nMy task: ";}
+function hermesStart(){return "Hermes: update\n\nYou are Hermes, my Chief of Staff. You look after two things: my Infinity State HQ dashboard (in my GitHub project Infinitystatehq, site/index.html) and my agents' skills (.claude/skills in the same project, and the 'Infinity State HQ Skills' page in Notion).\n\n- Change only what I ask, keep everything else working, and keep my style: dark glass, orange glow, rounded cards, plain English, no em dashes.\n- Follow the Team Rules. If my request is unclear, or would remove something, ask me first. When it's done, tell me in 2 lines what changed.\n\nMy agents:\n"+teamList()+"\n\nMy request: ";}
+function openChat(a){var isH=a===CHIEF;var base=isH?hermesStart():agentStart(a);
+ var tq=el("textarea","cosq");tq.placeholder=isH?"What should Hermes update? (optional)":"What's the task? (optional)";
+ var app=el("a","pill orange start","Open in Claude desktop ↗");app.style.marginTop="12px";
+ var web=el("a","pill start","Open in browser ↗");web.target="_blank";web.rel="noopener";
+ var cp=el("button","pill start","Copy prompt");cp.type="button";
+ var note=el("p","cosnote","If nothing opens, press Copy prompt, start a new chat in Claude and paste.");
+ function full(){var t=tq.value.trim();if(!t)return base;return isH?("Hermes: "+t+"\n\nYou are Hermes, my Chief of Staff. You update my HQ dashboard and my agents' skills (GitHub project Infinitystatehq, and Notion's 'Infinity State HQ Skills'). Change only what I ask, keep my style and the Team Rules, and tell me in 2 lines what changed."):(a.id+": "+t+"\n\nUse my "+a.id+" agent (skill: "+a.skill+"). "+NOTION_SKILLS);}
+ function upd(){var q=encodeURIComponent(full());app.href="claude://claude.ai/new?q="+q;web.href="https://claude.ai/new?q="+q;}
+ tq.addEventListener("input",upd);upd();
+ [app,web].forEach(function(l){l.addEventListener("click",function(){copyText(full());});});
+ cp.addEventListener("click",function(){copyText(full());cp.textContent="Copied ✓";toast("Copied. Start a new Claude chat and paste.");});
+ var body=[tq,app,web,cp,note];body.push(fld("Responsibility",isH?"Chief of Staff. Updates your HQ dashboard and your agents' skills.":a.job));
+ var fl=FLOW[a.id];if(fl){var ol=el("ol","flow");fl.forEach(function(s){ol.appendChild(el("li",null,s));});body.push(fld("Workflow",ol));}
+ var sk=el("div","chips");String(a.skill).split(/\s*\+\s*/).forEach(function(n){sk.appendChild(SKILL_URL[n]?link(n+" ↗",SKILL_URL[n],"chip"):el("span","chip",n));});body.push(fld("Skills",sk));
+ var ch=el("div","chips");a.src.forEach(function(k){var x=SRC[k];if(!x)return;var c=link("",x.u,"chip");var i=el("i");i.style.background=x.c;c.appendChild(i);c.appendChild(document.createTextNode(x.n));ch.appendChild(c);});body.push(fld("Connectors",ch));
+ if(a.folder)body.push(fld("Saves work in",a.folder));
+ openDrawer(a.id,a.role,ICONS[a.icon],"background:"+a.g+";border:0;padding:8px",body,[]);setTimeout(function(){tq.focus();},60);}
+function openApp(a){var body=[link("Open "+a.projName+" ↗",a.proj,"pill orange start")];body.push(fld("Responsibility",a.job));var ch=el("div","chips");a.src.forEach(function(k){var x=SRC[k];var c=link("",x.u,"chip");var i=el("i");i.style.background=x.c;c.appendChild(i);c.appendChild(document.createTextNode(x.n));ch.appendChild(c);});body.push(fld("Connectors",ch));openDrawer(a.id,a.role,ICONS[a.icon],"background:"+a.g+";border:0;padding:8px",body,[]);}
+function nodeFor(a,extra){var n=el("div","node"+(extra||""));n.style.left=a.x+"%";n.style.top=a.y+"%";n.setAttribute("data-a",extra?"CHIEF":a.id);n.appendChild(el("b",null,a.id.toUpperCase()));var ring=el("div","ring");var orb=el("div","orb");orb.style.background=a.g;orb.innerHTML=ICONS[a.icon];orb.firstChild.setAttribute("width","46");orb.firstChild.setAttribute("height","46");ring.appendChild(orb);n.appendChild(ring);n.appendChild(el("span","role",a.role));return n;}
+function renderTeam(){var box=$("nodes");box.textContent="";var c=nodeFor(CHIEF," chief");c.addEventListener("click",function(){openChat(CHIEF);});box.appendChild(c);
+  AGENTS.forEach(function(a){var n=nodeFor(a);n.addEventListener("click",function(){if(a.projName)openApp(a);else openChat(a);});box.appendChild(n);});drawWires();}
+function drawWires(){var svg=$("wires");if(!svg)return;var box=$("team").getBoundingClientRect();if(!box.width)return;var o="";var ce=document.querySelector('.node[data-a="CHIEF"]');var cr=ce?ce.getBoundingClientRect():null;var chx=box.width/2,chy=cr?cr.bottom-box.top+2:80;var br=$("base").getBoundingClientRect();var by=br.top-box.top,bl=br.left-box.left+30,brr=br.right-box.left-30;
+  AGENTS.forEach(function(a){var x=box.width*a.x/100;var tx=Math.max(bl,Math.min(brr,x));var ne=document.querySelector('.node[data-a="'+a.id+'"]');if(!ne)return;var nr=ne.getBoundingClientRect();var ny=nr.bottom-box.top+4,nt=nr.top-box.top-2;o+='<path class="wire tw" d="M'+x+','+ny+' C'+x+','+(by-60)+' '+tx+','+(by-60)+' '+tx+','+by+'"/>';o+='<path class="wire cos" d="M'+chx+','+chy+' C'+chx+','+(chy+70)+' '+x+','+(nt-90)+' '+x+','+nt+'"/>';});svg.innerHTML=o;}
+window.addEventListener("resize",drawWires);
+
+/* ---------- WORKFLOWS ---------- */
+var WFI={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',pen:'<path d="M4 20l4-1 11-11-3-3L5 16z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',send:'<path d="M4 12l16-8-6 16-2-6z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',folder:'<path d="M3 7h7l2 2h9v10H3z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',money:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>'};
+var WF=[
+ {a:"Hermes",x:40,y:70,w:900,c:"#00a86b",steps:[["user","You ask for a change"],["doc","Reads HQ or the skill"],["pen","Makes the change"],["shield","Checks Team Rules"],["check","2-line summary to you"]],tools:["twin","crm"]},
+ {a:"Mnemosyne",x:1180,y:70,w:900,c:"#94a3b8",steps:[["clock","Daily twin check"],["spark","Weekly twin refresh"],["shield","Sunday skill drift check"],["check","Your yes"],["send","Skills updated"]],tools:["twin","crm"]},
+ {a:"Athena",x:40,y:420,w:620,c:"#7b61ff",steps:[["user","Offer, workshop or brief"],["doc","Reads twin and ideal client"],["pen","Writes the copy"],["shield","8 rules check"],["layout","Website and workshop landing pages"]],tools:["twin","drive","canva","gamma"]},
+ {a:"Apollo",x:40,y:750,w:620,c:"#f59e0b",steps:[["spark","Topic or idea"],["chart","Checks hooks that work now"],["pen","Script, caption, carousel"],["folder","Saves to Drive"],["send","You post it"]],tools:["twin","drive","canva"]},
+ {a:"Zeus",x:780,y:420,w:620,c:"#2563eb",steps:[["pen","Thursday draft"],["shield","Sunday safety check"],["check","Your yes"],["send","Sent with Resend"],["chart","Tuesday: warm leads to VICTORIA"]],tools:["twin","crm","resend","gmail"]},
+ {a:"VICTORIA",x:780,y:790,w:620,c:"#fc4800",steps:[["user","New lead"],["doc","Qualifies in the CRM"],["mail","Outreach draft"],["mic","Discovery call"],["check","Call feedback and next step"]],tools:["twin","crm","gmail","cal","granola"]},
+ {a:"Mercury",x:1460,y:590,w:620,c:"#e2445c",steps:[["check","Client signs"],["mail","Welcome and agreement"],["folder","Client Drive folder"],["cal","Books sessions"],["money","Invoices and receipts"]],tools:["twin","crm","gmail","cal","drive","granola"]},
+ {a:"SOPHIA",x:1460,y:940,w:620,c:"#db2777",steps:[["user","Client joins the app"],["mic","Session with you"],["clock","Daily nudges"],["chat","Ask SOPHIA chat"],["chart","Progress back to you"]],tools:["twin","granola"]}];
+var WF_LINKS=[["Athena","VICTORIA","New leads","h"],["Apollo","VICTORIA","New leads","h"],["Zeus","VICTORIA","Warm leads","v"],["VICTORIA","Mercury","Signed client","h"],["Mercury","SOPHIA","Onboarded","v"]];
+function renderWorkflows(){var wf=$("wf");
+ [["Runs the business",40,14],["1 · Attract",40,368],["2 · Convert",780,368],["3 · Deliver",1460,368]].forEach(function(s){var d=el("div","wf-stage",s[0]);d.style.left=s[1]+"px";d.style.top=s[2]+"px";wf.appendChild(d);});
+ WF.forEach(function(G){var ag=G.a==="Hermes"?CHIEF:agentById(G.a);if(!ag)return;var g=el("div","wf-g");g.setAttribute("data-wf",G.a);g.style.cssText="left:"+G.x+"px;top:"+G.y+"px;width:"+G.w+"px;background:"+G.c+"1c;border-color:"+G.c+"55";
+  var h=el("div","wf-h");var o=el("span","o");o.style.background=ag.g;o.innerHTML=ICONS[ag.icon];h.appendChild(o);h.appendChild(el("b",null,ag.id));h.appendChild(el("small",null,ag.role));h.addEventListener("click",function(){if(ag.projName)openApp(ag);else openChat(ag);});g.appendChild(h);
+  var st=el("div","wf-steps");G.steps.forEach(function(s){var d=el("div","wf-s");var t=el("div","t");t.innerHTML='<svg viewBox="0 0 24 24">'+WFI[s[0]]+'</svg>';d.appendChild(t);d.appendChild(el("span",null,s[1]));st.appendChild(d);});g.appendChild(st);
+  var tl=el("div","wf-tools");G.tools.forEach(function(k){var x=SRC[k];if(x)tl.appendChild(link(x.n,x.u,"wf-tool"));});g.appendChild(tl);wf.appendChild(g);});
+ var b=link("",SRC.twin.u,"wf-base");b.appendChild(el("span","tw","DT"));var bd=el("div");bd.appendChild(el("b",null,"Digital twin ↗"));bd.appendChild(el("small",null,"The base. Every agent reads this first, then its skill and the Team Rules."));b.appendChild(bd);wf.appendChild(b);}
+function drawWF(){var wf=$("wf"),svg=$("wfw");if(!wf.offsetWidth)return;wf.querySelectorAll(".wf-tl").forEach(function(x){x.remove();});var R={};wf.querySelectorAll(".wf-g").forEach(function(g){R[g.getAttribute("data-wf")]={x:g.offsetLeft,y:g.offsetTop,w:g.offsetWidth,h:g.offsetHeight};});
+ var o='<defs><marker id="wfa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,.6)"/></marker></defs>';
+ WF_LINKS.forEach(function(L){var A=R[L[0]],B=R[L[1]];if(!A||!B)return;var x1,y1,x2,y2,d;if(L[3]==="v"){x1=A.x+A.w/2;y1=A.y+A.h;x2=B.x+B.w/2;y2=B.y;d="M"+x1+","+y1+" C"+x1+","+(y1+40)+" "+x2+","+(y2-40)+" "+x2+","+(y2-2);}else{x1=A.x+A.w;y1=A.y+A.h/2;x2=B.x;y2=B.y+B.h/2;d="M"+x1+","+y1+" C"+(x1+70)+","+y1+" "+(x2-70)+","+y2+" "+(x2-2)+","+y2;}
+  o+='<path class="wf-arrow" d="'+d+'" marker-end="url(#wfa)"/>';var lb=el("div","wf-tl",L[2]);lb.style.left=((x1+x2)/2)+"px";lb.style.top=((y1+y2)/2)+"px";wf.appendChild(lb);});svg.innerHTML=o;}
+window.addEventListener("resize",drawWF);
+
+/* ---------- FOUNDATIONS ---------- */
+function renderBrain(){var box=$("brain");if(!box||!box.clientWidth)return;var W=box.clientWidth,H=box.clientHeight||560;
+ var N=[],E=[],ix={};function add(id,l,c,u,r,big){if(id in ix)return;ix[id]=N.length;N.push({id:id,l:l,c:c,u:u,r:r,big:big});}function ln(a,b){if(a in ix&&b in ix&&a!==b)E.push([ix[a],ix[b]]);}
+ add("twin","Digital twin","#fc4800",SRC.twin.u,15,1);add("plan","Spacious Scaling Plan","#ffb054",NP+"423f87ca3540815b9975e2417fd9f065",7);add("dave","Ideal Client: Dave","#ffb054",NP+"423f87ca354081f98955ef4ea8b756a9",7);add("rules","Team Rules","#ffb054",NP+"42af87ca354081b3a2d8c5cb363f60de",7);add("skills","Agent skills","#ffb054",NP+"42af87ca3540810d89d7e6c0e686b73c",9);add("hq","HQ","#ffb054",HQ_URL,7);
+ add("Hermes","Hermes",hexOf(CHIEF.g),SKILL_URL["chief-of-staff"],10,1);AGENTS.forEach(function(a){add(a.id,a.id,hexOf(a.g),SKILL_URL[String(a.skill).split(" + ")[0]]||a.proj,10,1);});
+ Object.keys(SRC).forEach(function(k){if(k!=="twin")add(k,SRC[k].n,"#9a928e",SRC[k].u,6);});
+ active().forEach(function(c){add("c:"+clean(c.Name),clean(c.Name),"#5fe3a8",safeUrl(c.url),5);});
+ ["plan","dave","rules","skills"].forEach(function(k){ln("twin",k);});ln("rules","skills");ln("Hermes","twin");ln("Hermes","hq");ln("Hermes","skills");ln("hq","crm");
+ AGENTS.forEach(function(a){ln(a.id,"twin");ln(a.id,"skills");a.src.forEach(function(k){if(k!=="twin")ln(a.id,k);});});
+ active().forEach(function(c){var id="c:"+clean(c.Name);ln(id,"crm");ln(id,"Mercury");if(yes(c["SOPHIA Onboarded"]))ln(id,"SOPHIA");});
+ var n=N.length;N.forEach(function(p,i){var a=i/n*Math.PI*2,rr=p.id==="twin"?0:(p.big?140:240);p.x=W/2+Math.cos(a)*rr;p.y=H/2+Math.sin(a)*rr*0.7;p.vx=0;p.vy=0;});
+ for(var it=0;it<420;it++){for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var A=N[i],B=N[j],dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy+.01,f=Math.min(1800/d2,2);A.vx+=dx*f*.05;A.vy+=dy*f*.05;B.vx-=dx*f*.05;B.vy-=dy*f*.05;}
+  E.forEach(function(e){var A=N[e[0]],B=N[e[1]],dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)+.01,f=(d-85)*.04/d;A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f;});
+  N.forEach(function(p){p.vx+=(W/2-p.x)*.004;p.vy+=(H/2-p.y)*.006;if(p.id==="twin"){p.vx+=(W/2-p.x)*.05;p.vy+=(H/2-p.y)*.05;}p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;});}
+ var x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;N.forEach(function(p){x0=Math.min(x0,p.x);x1=Math.max(x1,p.x);y0=Math.min(y0,p.y);y1=Math.max(y1,p.y);});var pad=40,sx=(W-pad*2-120)/Math.max(1,x1-x0),sy=(H-pad*2)/Math.max(1,y1-y0),s=Math.min(sx,sy,1.6);var ox=(W-(x1-x0)*s)/2-60,oy=(H-(y1-y0)*s)/2;N.forEach(function(p){p.x=(p.x-x0)*s+ox+60;p.y=(p.y-y0)*s+oy;});
+ var o='<svg viewBox="0 0 '+W+' '+H+'">';E.forEach(function(e){var A=N[e[0]],B=N[e[1]];o+='<line class="be" data-a="'+e[0]+'" data-b="'+e[1]+'" x1="'+A.x.toFixed(1)+'" y1="'+A.y.toFixed(1)+'" x2="'+B.x.toFixed(1)+'" y2="'+B.y.toFixed(1)+'"/>';});
+ N.forEach(function(p,i){var u=safeUrl(p.u);var g='<g class="bn'+(p.big?" big":"")+'" data-i="'+i+'"><circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+p.r+'" fill="'+bx(p.c)+'"'+(p.id==="twin"?' style="filter:drop-shadow(0 0 12px rgba(252,72,0,.8))"':'')+'/><text x="'+(p.x+p.r+5).toFixed(1)+'" y="'+(p.y+4).toFixed(1)+'">'+bx(p.l)+'</text></g>';o+=u?'<a href="'+bx(u)+'" target="_blank" rel="noopener">'+g+'</a>':g;});
+ box.innerHTML=o+'</svg>';
+ box.onmouseover=function(ev){var g=ev.target.closest&&ev.target.closest(".bn");if(!g){box.classList.remove("hov");return;}var i=+g.getAttribute("data-i"),nb={};nb[i]=1;box.querySelectorAll(".be").forEach(function(l){var a=+l.getAttribute("data-a"),b=+l.getAttribute("data-b"),on=a===i||b===i;l.classList.toggle("on",on);if(on){nb[a]=1;nb[b]=1;}});box.querySelectorAll(".bn").forEach(function(b){b.classList.toggle("on",!!nb[+b.getAttribute("data-i")]);});box.classList.add("hov");};
+ box.onmouseleave=function(){box.classList.remove("hov");};}
+window.addEventListener("resize",function(){if($("p-foundations").classList.contains("on"))renderBrain();});
+var D="https://drive.google.com/drive/folders/";
+var TREE=[["nd","Digital twin (Notion)","Every agent reads first",NP+"33ff87ca354081aa8339d9902dcf0583",0],["nd","Infinity State HQ Skills","Master copy of every agent skill",NP+"42af87ca3540810d89d7e6c0e686b73c",0],["nd","Team Rules","Rules every agent follows",NP+"42af87ca354081b3a2d8c5cb363f60de",1],["nd","Spacious Scaling Plan","Business plan",NP+"423f87ca3540815b9975e2417fd9f065",1],["nd","Ideal Client: Dave","Who we write for",NP+"423f87ca354081f98955ef4ea8b756a9",1],["nd","Notion CRM","Clients, leads, invoices, emails",NP+"227f87ca35408125a28ef45034f95baf",0],["nd","GitHub: Infinitystatehq","Agent skills, shortcuts and this website","https://github.com/mikey-ship-it/Infinitystatehq",0],["fd","Drive: Infinity State","All files",D+"1q0EM3GbZHdBNaz_TZBanlsQMSZOhtAss",0],["fd","00 Inbox","Unsorted",D+"1L5AjpzIabuIy9-ROzMzsSRTLPC7vw1qS",1],["fd","01 Clients","One folder each",D+"1rIl8hon4TxQMyTlFeUX8xVwJjwFuQz2B",1],["fd","02 Leads and Sales","",D+"1Ex0Hu2z-scE3EhsaLVKNSZq_p5m5ogt4",1],["fd","03 Money","Invoices, tax",D+"1_mQzu_lnQ6FiQ6UBrdoLxbIE-Kv7KN9O",1],["fd","04 Content","",D+"1qghiZk2_DKcB3YXBTFempRGKHC60ySQ6",1],["fd","05 Brand","",D+"1b0FEWrS03jvEyBRcn2xS1tXg-UOiPAG2",1],["fd","06 Offers and Workshops","",D+"1Y1DuYTgIXiXMHxBw6xtTKMDeuvBH9dlR",1],["fd","07 SOPHIA","",D+"1b-BDqjYo6ZjlLoU0VBMPvNVmzqsWY7HA",1],["fd","08 Admin and Legal","",D+"1t1UOT0BXUpzzkr_qvUUzkGIO8vkjtl5x",1],["fd","99 Archive","Past clients",D+"1oMY7oGiqscFKRsTIMP6yRDuhfoOzdWUN",1]];
+var SEC=[["on","Drafts only","No agent sends anything to a client without your yes. Claude Code blocks send tools outright"],["on","Private notes locked","Health, money and relationships sit in a sub-page agents never open"],["on","HQ is password locked","Only someone with your password can open this site"],["on","HQ only reads","It shows Notion and never stores or changes your data"],["check","Two-factor login","Turn on for Google, Notion, Claude, GitHub, Vercel, Supabase, Resend, Stripe"],["check","Password manager","1Password or Bitwarden for every login"],["check","SOPHIA database","Check row-level security is on for every Supabase table"],["check","Privacy law","Health information is sensitive under the Privacy Act. Check OAIC guidance"]];
+function renderFoundations(){
+  var t=$("tree");t.textContent="";TREE.forEach(function(r){var a=link("",r[3]);if(r[4])a.classList.add("in");var ic=el("span",r[0]);ic.innerHTML=r[0]==="fd"?'<svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>';a.appendChild(ic);a.appendChild(el("span",null,r[1]));a.appendChild(el("small",null,r[2]));t.appendChild(a);});
+  var s=$("secl");s.textContent="";SEC.forEach(function(r){var d=el("div","sec");d.appendChild(el("span",stc(r[0]),r[0]==="on"?"On":"Check"));var w=el("div");w.appendChild(el("b",null,r[1]));w.appendChild(el("small",null,r[2]));d.appendChild(w);s.appendChild(d);});
+  var m=$("mx");m.textContent="";var keys=Object.keys(SRC);var th=el("thead");var hr=el("tr");hr.appendChild(el("th",null,"Agent"));keys.forEach(function(k){hr.appendChild(el("th",null,SRC[k].n));});hr.appendChild(el("th",null,"Saves to"));th.appendChild(hr);m.appendChild(th);
+  var tb=el("tbody");AGENTS.forEach(function(a){var tr=el("tr");var t1=el("td");var w=el("div","who");var o=el("span","av");o.style.cssText="background:"+a.g+";border:0;padding:6px";o.innerHTML=ICONS[a.icon];w.appendChild(o);w.appendChild(el("span",null,a.id));t1.appendChild(w);tr.appendChild(t1);keys.forEach(function(k){var td=el("td");if(a.src.indexOf(k)>-1)td.appendChild(el("span","dot"));tr.appendChild(td);});tr.appendChild(el("td","muted",a.folder));tb.appendChild(tr);});m.appendChild(tb);
+}
+
+/* ---------- boot ---------- */
+renderWorkflows();renderTeam();renderFoundations();renderClients();renderKPIs();route();
+function load(){fetch("/api/notion",{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d&&d.error||("Error "+r.status));return d;});}).then(function(d){S.clients=d.clients||[];S.invoices=d.invoices||[];now=new Date();renderClients();renderKPIs();$("ld").style.background="#5fe3a8";$("lt").textContent="Live · "+(fd(new Date(d.at),true).split(", ")[1]||"now");}).catch(function(e){$("ld").style.background="#ff8597";$("lt").textContent="Notion not connected";toast(String(e.message||e));});}
+load();setInterval(load,120000);
+})();
+</script>
+</body>
+</html>
