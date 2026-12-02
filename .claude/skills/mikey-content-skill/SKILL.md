@@ -11,7 +11,7 @@ This is for the practice under his own name, not for Innersystems or SOPHIA. Org
 
 ## Before writing anything
 
-First read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, voice and brand. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated. Don't open its private sub-page. Save finished content to Drive `Infinity State / 04 Content` (`1qghiZk2_DKcB3YXBTFempRGKHC60ySQ6`).
+First read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, voice and brand. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated. Save finished content to Drive `Infinity State / 04 Content` (`1qghiZk2_DKcB3YXBTFempRGKHC60ySQ6`).
 
 Read these project docs first. Do not write from this file alone.
 

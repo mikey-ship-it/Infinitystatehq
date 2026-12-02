@@ -39,7 +39,7 @@ When Mikey wants copy turned into something designed (a slide deck, a one-pager 
 
 ## Mikey's context
 
-Before writing, read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, coaching stance and voice. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated. Don't open its private sub-page.
+Before writing, read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, coaching stance and voice. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated.
 
 **Coaching stance (keep in mind for every page).** He is not "the expert on your inner world", and copy shouldn't say the client is the expert either. Co-pilot, not pilot. Never print a price he hasn't confirmed.
 

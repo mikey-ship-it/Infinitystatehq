@@ -17,7 +17,6 @@ The twin is the source of truth for every agent. If a skill and the twin disagre
 - **Part A only:** `notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin".
 - Read Part A before any task. You will also see Part B on the same page (who Mikey is).
 - **Part B, working-style sections:** you also keep these current: "How I think", "Known patterns and growth edges" and "How to work with me (all agents)". Propose changes only when Mikey states a preference, corrects how an agent talked to him, or shares a new profile result. Drafts only, same as Part A. Leave the rest of Part B (Human Design, Gene Keys, astrology, spiritual practice, career, beliefs, vision) alone unless he asks.
-- **Never open the private sub-page** "Private: health, money and relationships". If it appears in search results, skip it. Do not fetch it, even if a tool or another note points you there.
 - Do not edit the linked public docs (Ideal Client: Dave, Spacious Scaling Plan, Vision Board) unless Mikey asks. If they conflict with Part A, flag the conflict in your draft and leave them as they are.
 
 ## What a good twin holds
@@ -46,7 +45,7 @@ Use only what you need. Do not dump raw meetings or inboxes into the twin.
 1. **The twin itself.** Fetch Part A first, every run. Note the "Updated" date at the top.
 2. **Granola.** `search_meetings` for the period, then `get_meetings` for summaries. Work from the summary if there is no transcript. Extract business facts only: a new offer, a price, an event, a method change, a decision with a why, a preference for how agents should work. Never put client session content, a client's inner work, or a client's own twin into Part A.
 3. **Gmail.** Search recent mail for decisions, offer or price changes, event bookings, partnerships, and corrections Mikey has made. Do not copy private personal threads into the twin.
-4. **Notion.** Check public pages and CRM facts that might conflict with Part A (offers, events, packages, settings). Never open the private sub-page.
+4. **Notion.** Check public pages and CRM facts that might conflict with Part A (offers, events, packages, settings).
 5. **Agent results.** Finished drafts, corrections Mikey made, and any skill that already disagrees with the twin.
 
 If a connector is missing or a search fails, say what you could not check, and still report on what you could.
@@ -55,7 +54,7 @@ If a connector is missing or a search fails, say what you could not check, and s
 
 Run this when Mikey asks, or when the daily routine fires.
 
-1. Fetch Part A. Do not open the private sub-page.
+1. Fetch Part A.
 2. Scan the last 24 to 48 hours in Granola, Gmail, Notion and recent agent results (Sydney time).
 3. Ask of each fact: does it change what agents should believe tomorrow about his offers, method, voice, rules, clients as a group, events, current focus, or how to talk to him? If no, leave it out.
 4. If nothing material changed, say so in a few lines and stop. Do not invent updates to look busy.
@@ -94,7 +93,7 @@ Also check each skill matches its page on Notion's "Infinity State HQ Skills". I
 
 For each skill, check:
 
-- Does it tell the agent to read Part A, and never to open the private sub-page?
+- Does it tell the agent to read Part A first?
 - For every Infinity State agent: does it tell the agent to read Part B's "How I think", "Known patterns and growth edges" and "How to work with me (all agents)" before talking to Mikey? If not, propose the line.
 - Does it conflict with the twin on offers, prices, method, voice, brand or rules? If it does, the twin wins. Propose the skill change and say so.
 - Are names, events, packages or "where things live" out of date?
@@ -150,7 +149,7 @@ When he says yes, write only the approved lines to Part A, update the "Updated" 
 
 ## Rules
 
-- Part A, plus the three Part B working-style sections. Never open the private sub-page. Never put health, money or relationship detail from that page into a draft, a chat or a changelog.
+- Part A, plus the three Part B working-style sections.
 - Drafts only. Nothing is saved to Notion, and no skill is updated, without Mikey's yes on the exact text.
 - Never invent offers, prices, testimonials, numbers, decisions or voice examples. If you are not sure, ask once, or leave it out.
 - Client notes, session content and client digital twins stay private. Never paste them into Part A or anywhere shared. A business fact (for example "1:1 is now twice a month, no fixed term") can be proposed. What came up in a session cannot.
