@@ -6,6 +6,7 @@
 export const config = { matcher: '/(.*)' };
 
 export default function middleware(request) {
+  if (new URL(request.url).pathname === '/api/health') return; // public, no client data
   const password = process.env.HQ_PASSWORD;
   if (!password) {
     return new Response('HQ is locked. Add HQ_PASSWORD in Vercel settings, then redeploy.', { status: 500 });
