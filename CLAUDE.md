@@ -34,3 +34,4 @@ Business flow: Athena and Apollo bring new leads, Zeus brings warm leads, VICTOR
 4. Brand is Infinity State. Don't use InnerSystems on new materials (exception: the contact email mikey@innersystems.ai).
 5. When you change a skill here, update the matching page on Notion's "Infinity State HQ Skills" too, so the Claude app and Grok Bot stay the same.
 6. Commit every change with a short plain message, so Mikey can roll back.
+7. Meeting and session notes stay in Granola. Don't copy them into Notion. When a task needs context on a client, lead or meeting, search Granola first and read the relevant notes. Keep client session detail private.
