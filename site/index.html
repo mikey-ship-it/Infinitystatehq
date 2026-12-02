@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .app{display:grid;grid-template-columns:104px 1fr;min-height:100vh}
 aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 0;z-index:20}
 .logo{width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-family:var(--display);font-size:30px;color:#fff;margin-bottom:14px;box-shadow:0 8px 30px rgba(252,72,0,.45)}
-.nb{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;padding:6px 0;color:var(--t2);font-size:11px}
+.nb{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2;gap:5px;width:84px;padding:6px 0;color:var(--t2);font-size:11px}
 .nb .c{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line2);transition:all .2s}
 .nb svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
 .nb:hover{color:var(--t1)}.nb:hover .c{background:rgba(255,255,255,.1)}
@@ -84,7 +84,7 @@ main{min-width:0;padding:22px 32px 60px 8px}
 .rev .rv{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
 .rev .rs{display:flex;gap:36px;flex-wrap:wrap}.rev .rs div{display:flex;flex-direction:column;gap:4px}.rev .rs b{font-size:20px;font-weight:400}
 /* Team Org */
-.team{position:relative;height:1060px}
+.team{position:relative;height:960px}
 .team svg.w{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .wire{fill:none}.wire.tw{stroke:rgba(252,72,0,.45);stroke-dasharray:2 5;stroke-width:1.4}.wire.cos{stroke:rgba(95,227,168,.55);stroke-width:1.6}
 .hub{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%);width:min(460px,40%);z-index:2}
@@ -94,13 +94,13 @@ main{min-width:0;padding:22px 32px 60px 8px}
 .base .tw,.wf-base .tw{width:44px;height:44px;border-radius:13px;background:#fff;color:#111;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
 .base b,.wf-base b{display:block;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}.base small,.wf-base small{color:var(--t2);font-size:12px}
 .baselinks{position:absolute;left:50%;transform:translateX(-50%);bottom:0;display:flex;gap:8px;z-index:2}
-.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;cursor:pointer;width:150px;text-align:center}
-.ring{width:96px;height:96px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,rgba(255,255,255,.55),rgba(255,255,255,.08),rgba(255,255,255,.55));transition:transform .2s}
+.node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;cursor:pointer;width:190px;text-align:center}
+.ring{width:118px;height:118px;border-radius:50%;padding:4px;background:conic-gradient(from 200deg,rgba(255,255,255,.55),rgba(255,255,255,.08),rgba(255,255,255,.55));transition:transform .2s}
 .node:hover .ring{transform:scale(1.05)}
 .orb{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;color:#fff;border:4px solid #141011}
 .node.chief .orb{box-shadow:0 0 40px rgba(0,200,117,.55)}
-.node b{font-weight:600;font-size:15px;letter-spacing:.12em;text-transform:uppercase}
-.node .role{font-size:12.5px;color:var(--t2);margin-top:-2px}
+.node b{font-weight:600;font-size:18px;letter-spacing:.12em;text-transform:uppercase}
+.node .role{font-size:14.5px;color:var(--amber);margin-top:-6px;letter-spacing:.02em}.node .does{font-size:13.5px;color:var(--t2);max-width:190px;line-height:1.35}.node .ring{--glow:#fc4800;animation:glow 3.2s ease-in-out infinite}@keyframes glow{0%,100%{box-shadow:0 0 20px color-mix(in srgb,var(--glow) 55%,transparent),0 0 50px color-mix(in srgb,var(--glow) 22%,transparent)}50%{box-shadow:0 0 34px color-mix(in srgb,var(--glow) 85%,transparent),0 0 90px color-mix(in srgb,var(--glow) 40%,transparent)}}
 /* drawer */
 .dbg{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:70}.dbg.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:12px;right:12px;bottom:12px;width:min(430px,calc(100vw - 24px));border-radius:26px;background:rgba(24,19,20,.97);border:1px solid var(--line2);z-index:71;transform:translateX(110%);transition:transform .25s;display:flex;flex-direction:column;overflow:hidden}
@@ -176,7 +176,7 @@ main{min-width:0;padding:22px 32px 60px 8px}
   <div class="logo">∞</div>
   <a class="nb" href="#clients" data-p="clients"><span class="c"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.6c2.6.1 4.6 1.8 5.3 4.4"/></svg></span>Clients</a>
   <a class="nb" href="#kpis" data-p="kpis"><span class="c"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>KPIs</a>
-  <a class="nb" href="#team" data-p="team"><span class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l3.8 3.8M18 6.5l-3.8 3.8M6 17.5l3.8-3.8M18 17.5l-3.8-3.8"/></svg></span>Team Org</a>
+  <a class="nb" href="#team" data-p="team"><span class="c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6.5l3.8 3.8M18 6.5l-3.8 3.8M6 17.5l3.8-3.8M18 17.5l-3.8-3.8"/></svg></span>Team Organisation</a>
   <a class="nb" href="#workflows" data-p="workflows"><span class="c"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="4" width="6" height="5" rx="1.5"/><rect x="9" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h6M6 9v3.5h6V15M18 9v3.5h-6"/></svg></span>Workflows</a>
   <a class="nb" href="#foundations" data-p="foundations"><span class="c"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11"/><path d="M10 21v-6h4v6"/></svg></span>Foundations</a>
   <a class="nb" href="#sophia" data-p="sophia"><span class="c"><svg viewBox="0 0 24 24"><path d="M6.5 8.5c-2.5 0-4 1.6-4 3.5s1.5 3.5 4 3.5c3.5 0 7.5-7 11-7 2.5 0 4 1.6 4 3.5s-1.5 3.5-4 3.5c-3.5 0-7.5-7-11-7z"/></svg></span>SOPHIA</a>
@@ -267,15 +267,15 @@ var ICONS={star:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width
  mem:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h18l6 6v26H12z"/><path d="M30 8v6h6M18 22h12M18 28h12M18 34h8"/></svg>',
  wing:'<svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 8v34"/><circle cx="24" cy="8" r="3" fill="#fff"/><path d="M24 14c-6-6-14-5-18-2 5 1 9 3 12 6M24 14c6-6 14-5 18-2-5 1-9 3-12 6"/><path d="M24 22c-5 2-5 7 0 9s5 7 0 9M24 22c5 2 5 7 0 9s-5 7 0 9"/></svg>'};
 var SRC={twin:{n:"Digital twin",c:"#fc4800",u:NP+"33ff87ca354081aa8339d9902dcf0583"},crm:{n:"Notion CRM",c:"#f6f1ec",u:NP+"227f87ca35408125a28ef45034f95baf"},drive:{n:"Google Drive",c:"#ffd36b",u:"https://drive.google.com/drive/folders/1q0EM3GbZHdBNaz_TZBanlsQMSZOhtAss"},gmail:{n:"Gmail",c:"#ff8597",u:"https://mail.google.com/mail/u/0/#drafts"},cal:{n:"Calendar",c:"#9cc3ff",u:"https://calendar.google.com/"},granola:{n:"Granola",c:"#5fe3a8",u:"https://notes.granola.ai/"},resend:{n:"Resend",c:"#cf9ff5",u:"https://resend.com/broadcasts"},canva:{n:"Canva",c:"#7fd8ff",u:"https://www.canva.com/"},gamma:{n:"Gamma",c:"#b48cff",u:"https://gamma.app/"}};
-var CHIEF={id:"Hermes",role:"Chief of Staff · HQ and skill updates",icon:"star",g:"linear-gradient(135deg,#00a86b,#5fe3a8)",x:50,y:6,skill:"chief-of-staff",src:["twin","crm"]};
+var CHIEF={id:"Hermes",role:"Chief of Staff",does:"HQ and skill updates, routes every task",icon:"star",g:"linear-gradient(135deg,#00a86b,#5fe3a8)",x:50,y:7,skill:"chief-of-staff",src:["twin","crm"]};
 var AGENTS=[
- {id:"VICTORIA",role:"Sales coach",icon:"laurel",g:"linear-gradient(135deg,#fc4800,#ff9d5c)",skill:"victoria-call-feedback + innersystems-sales-engine",src:["twin","crm","gmail","cal","granola"],folder:"02 Leads and Sales",job:"Qualifies leads, drafts outreach and follow-ups, preps discovery calls. Always ends with one direct ask.",x:24,y:17},
- {id:"Apollo",role:"Content ideas and posting",icon:"sun",g:"linear-gradient(135deg,#f59e0b,#ffd36b)",skill:"mikey-content-skill + niche-hook-scout",src:["twin","drive","canva"],folder:"04 Content",job:"Reel scripts, captions, carousels and hooks for Instagram and LinkedIn, in your voice.",x:91,y:47},
- {id:"Athena",role:"Copywriting & design",icon:"owl",g:"linear-gradient(135deg,#7b61ff,#c4b5fd)",skill:"copywriting + frontend-design",src:["twin","drive","canva","gamma"],folder:"06 Offers and Workshops",job:"Website, workshop landing pages and offer copy, run through the coach's 8 rules. Builds decks, one-pagers and pages in Gamma.",x:78,y:77},
- {id:"Zeus",role:"Newsletter & email list",icon:"bolt",g:"linear-gradient(135deg,#2563eb,#7dd3fc)",skill:"zeus-newsletter",src:["twin","crm","resend","gmail"],folder:"Notion: Weekly Emails",job:"The fortnightly email and your list. Sends warm leads to VICTORIA.",x:22,y:77},
- {id:"SOPHIA",proj:"https://themikeymethod-sophia-app.vercel.app/coach",projName:"SOPHIA app",role:"Client coach",icon:"eye",g:"linear-gradient(135deg,#db2777,#f9a8d4)",skill:"infinity-state",src:["twin","granola"],folder:"07 SOPHIA",job:"Your clients' coach between sessions. Onboarding, ask-SOPHIA chat and daily nudges from their last call with you.",x:76,y:17},
- {id:"Mercury",role:"Client onboarding & invoicing",icon:"wing",g:"linear-gradient(135deg,#e2445c,#ff8597)",skill:"coaching-client-admin",src:["twin","crm","gmail","cal","drive","granola"],folder:"01 Clients",job:"Onboarding, sessions, client messages, invoices and receipts. Drafts only. Main home is Grok Bot.",x:9,y:47},
- {id:"Mnemosyne",role:"Memory & digital twin",icon:"mem",g:"linear-gradient(135deg,#64748b,#cbd5e1)",skill:"mnemosyne-digital-twin",src:["twin","crm"],folder:"Notion: Digital Twin",job:"Keeps your digital twin current and checks every agent's skill for drift each Sunday.",x:50,y:77}
+ {id:"VICTORIA",role:"Sales coach",does:"Qualifies leads, preps calls, follows up",icon:"laurel",g:"linear-gradient(135deg,#fc4800,#ff9d5c)",skill:"victoria-call-feedback + innersystems-sales-engine",src:["twin","crm","gmail","cal","granola"],folder:"02 Leads and Sales",job:"Qualifies leads, drafts outreach and follow-ups, preps discovery calls. Always ends with one direct ask.",x:33,y:21},
+ {id:"Apollo",role:"Content",does:"Reels, captions, carousels and hooks",icon:"sun",g:"linear-gradient(135deg,#f59e0b,#ffd36b)",skill:"mikey-content-skill + niche-hook-scout",src:["twin","drive","canva"],folder:"04 Content",job:"Reel scripts, captions, carousels and hooks for Instagram and LinkedIn, in your voice.",x:80,y:46},
+ {id:"Athena",role:"Copy and design",does:"Website, workshop pages and decks",icon:"owl",g:"linear-gradient(135deg,#7b61ff,#c4b5fd)",skill:"copywriting + frontend-design",src:["twin","drive","canva","gamma"],folder:"06 Offers and Workshops",job:"Website, workshop landing pages and offer copy, run through the coach's 8 rules. Builds decks, one-pagers and pages in Gamma.",x:67,y:71},
+ {id:"Zeus",role:"Newsletter",does:"Fortnightly email and warm leads",icon:"bolt",g:"linear-gradient(135deg,#2563eb,#7dd3fc)",skill:"zeus-newsletter",src:["twin","crm","resend","gmail"],folder:"Notion: Weekly Emails",job:"The fortnightly email and your list. Sends warm leads to VICTORIA.",x:33,y:71},
+ {id:"SOPHIA",proj:"https://themikeymethod-sophia-app.vercel.app/coach",projName:"SOPHIA app",role:"Client coach",does:"Supports clients between sessions",icon:"eye",g:"linear-gradient(135deg,#db2777,#f9a8d4)",skill:"infinity-state",src:["twin","granola"],folder:"07 SOPHIA",job:"Your clients' coach between sessions. Onboarding, ask-SOPHIA chat and daily nudges from their last call with you.",x:67,y:21},
+ {id:"Mercury",role:"Client admin",does:"Onboarding, sessions and invoices",icon:"wing",g:"linear-gradient(135deg,#e2445c,#ff8597)",skill:"coaching-client-admin",src:["twin","crm","gmail","cal","drive","granola"],folder:"01 Clients",job:"Onboarding, sessions, client messages, invoices and receipts. Drafts only. Main home is Grok Bot.",x:20,y:46},
+ {id:"Mnemosyne",role:"Memory",does:"Keeps the digital twin current",icon:"mem",g:"linear-gradient(135deg,#64748b,#cbd5e1)",skill:"mnemosyne-digital-twin",src:["twin","crm"],folder:"Notion: Digital Twin",job:"Keeps your digital twin current and checks every agent's skill for drift each Sunday.",x:50,y:71}
 ];
 var SKILL_URL={"chief-of-staff":NP+"42af87ca354081b19fc9cecefd761712","victoria-call-feedback":NP+"42af87ca35408185b32deea922b01657","innersystems-sales-engine":NP+"42af87ca354081a69d3ef7bf81409fbd","infinity-state":NP+"42af87ca354081308427e31b42245e2d","coaching-client-admin":NP+"42af87ca3540810fbcd3ed603dc670a3","mikey-content-skill":NP+"42af87ca354081749533cc2595c93359","niche-hook-scout":NP+"42af87ca354081b99987ca73a71f96ee","zeus-newsletter":NP+"42af87ca354081c2aae9c0104068afa9","copywriting":NP+"42af87ca35408142b795e71359bbea19","frontend-design":NP+"42af87ca354081b08ccdc995d56f5025","mnemosyne-digital-twin":NP+"42af87ca35408183a1eae8e20affd2fb"};
 var FLOW={
@@ -310,7 +310,7 @@ function agentById(id){return AGENTS.filter(function(a){return a.id===id;})[0]||
 var now=new Date();
 
 /* ---------- nav ---------- */
-var TITLES={clients:"Clients",kpis:"KPIs",team:"Team Org",workflows:"Workflows",foundations:"Foundations",sophia:"SOPHIA"};
+var TITLES={clients:"Clients",kpis:"KPIs",team:"Team Organisation",workflows:"Workflows",foundations:"Foundations",sophia:"SOPHIA"};
 function route(){var p=(location.hash||"#clients").slice(1);if(!TITLES[p])p="clients";document.querySelectorAll(".page").forEach(function(s){s.classList.toggle("on",s.id==="p-"+p);});document.querySelectorAll(".nb").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===p);});$("title").textContent=TITLES[p];window.scrollTo(0,0);if(p==="team")drawWires();if(p==="workflows")drawWF();if(p==="foundations")renderBrain();}
 window.addEventListener("hashchange",route);
 document.addEventListener("click",function(e){var g=e.target.closest(".group-h");if(g)g.parentNode.classList.toggle("closed");});
@@ -408,7 +408,7 @@ function openChat(a){var isH=a===CHIEF;var base=isH?hermesStart():agentStart(a);
  if(a.folder)body.push(fld("Saves work in",a.folder));
  openDrawer(a.id,a.role,ICONS[a.icon],"background:"+a.g+";border:0;padding:8px",body,[]);setTimeout(function(){tq.focus();},60);}
 function openApp(a){var body=[link("Open "+a.projName+" ↗",a.proj,"pill orange start")];body.push(fld("Responsibility",a.job));var ch=el("div","chips");a.src.forEach(function(k){var x=SRC[k];var c=link("",x.u,"chip");var i=el("i");i.style.background=x.c;c.appendChild(i);c.appendChild(document.createTextNode(x.n));ch.appendChild(c);});body.push(fld("Connectors",ch));openDrawer(a.id,a.role,ICONS[a.icon],"background:"+a.g+";border:0;padding:8px",body,[]);}
-function nodeFor(a,extra){var n=el("div","node"+(extra||""));n.style.left=a.x+"%";n.style.top=a.y+"%";n.setAttribute("data-a",extra?"CHIEF":a.id);n.appendChild(el("b",null,a.id.toUpperCase()));var ring=el("div","ring");var orb=el("div","orb");orb.style.background=a.g;orb.innerHTML=ICONS[a.icon];orb.firstChild.setAttribute("width","46");orb.firstChild.setAttribute("height","46");ring.appendChild(orb);n.appendChild(ring);n.appendChild(el("span","role",a.role));return n;}
+function nodeFor(a,extra){var n=el("div","node"+(extra||""));n.style.left=a.x+"%";n.style.top=a.y+"%";n.setAttribute("data-a",extra?"CHIEF":a.id);n.appendChild(el("b",null,a.id.toUpperCase()));n.appendChild(el("span","role",a.role));var ring=el("div","ring");ring.style.setProperty("--glow",hexOf(a.g));var orb=el("div","orb");orb.style.background=a.g;orb.innerHTML=ICONS[a.icon];orb.firstChild.setAttribute("width","56");orb.firstChild.setAttribute("height","56");ring.appendChild(orb);n.appendChild(ring);n.appendChild(el("span","does",a.does||""));return n;}
 function renderTeam(){var box=$("nodes");box.textContent="";var c=nodeFor(CHIEF," chief");c.addEventListener("click",function(){openChat(CHIEF);});box.appendChild(c);
   AGENTS.forEach(function(a){var n=nodeFor(a);n.addEventListener("click",function(){if(a.projName)openApp(a);else openChat(a);});box.appendChild(n);});drawWires();}
 function drawWires(){var svg=$("wires");if(!svg)return;var box=$("team").getBoundingClientRect();if(!box.width)return;var o="";var ce=document.querySelector('.node[data-a="CHIEF"]');var cr=ce?ce.getBoundingClientRect():null;var chx=box.width/2,chy=cr?cr.bottom-box.top+2:80;var br=$("base").getBoundingClientRect();var by=br.top-box.top,bl=br.left-box.left+30,brr=br.right-box.left-30;
