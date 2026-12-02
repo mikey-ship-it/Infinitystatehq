@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*(send_message$|send-email|send-batch-emails|send-broadcast|send-inbox-draft|send-new-inbox-email|reply-to-inbox-thread-email|__reply$|__forward$|schedule_message)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Blocked by Infinity State Team Rules: drafts only. Nothing is sent without Mikey saying yes. Save it as a draft or give the text back in chat.' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
