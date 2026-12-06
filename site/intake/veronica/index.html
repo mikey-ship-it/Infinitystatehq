@@ -173,8 +173,9 @@ function setInput(s){
 }
 function endCard(){
   const c=document.createElement('div');c.className='b them card';
-  c.innerHTML='<p id="sendmsg">Sending your answers to Mikey\u2026</p><div class="row"><button class="chip done hide" id="resend">Send again</button></div><div id="backup" class="hide" style="margin-top:10px"><a class="chip done mailbtn" id="mail" href="#">Email my answers instead</a><p style="margin:10px 0 0;color:var(--soft);font-size:13px">Or email <span class="addr">mikey@innersystems.ai</span> and he\u2019ll sort it.</p></div>';
+  c.innerHTML='<p id="sendmsg">Sending your answers to Mikey\u2026</p><div class="row"><button class="chip done hide" id="resend">Send again</button></div><div id="backup" class="hide" style="margin-top:10px"><a class="chip done mailbtn" id="mail" href="#">Email my answers instead</a><p style="margin:10px 0 0;color:var(--soft);font-size:13px">Or email <span class="addr">mikey@innersystems.ai</span> and he\u2019ll sort it.</p></div><p style="margin:12px 0 0;font-size:13px"><a href="#" id="savecopy" style="color:var(--soft)">Save a copy for yourself</a></p>';
   thread.appendChild(c);
+  $('savecopy').onclick=e=>{e.preventDefault();const b=new Blob(['Veronica Jones: chat with Sophia\n\n'+allText()],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='My answers for Mikey.txt';document.body.appendChild(a);a.click();a.remove();};
   $('mail').href='mailto:mikey@innersystems.ai?subject='+encodeURIComponent('SOPHIA intake: Veronica Jones')+'&body='+encodeURIComponent(allText());
   $('resend').onclick=()=>sendIt();
   $('foot').classList.add('hide');down();
