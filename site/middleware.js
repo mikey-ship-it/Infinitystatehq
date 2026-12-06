@@ -7,7 +7,9 @@
 export const config = { matcher: '/(.*)' };
 
 // Safe to show without logging in: no client data.
-const PUBLIC = ['/api/health', '/manifest.webmanifest', '/favicon.svg', '/icons/'];
+const PUBLIC = ['/api/health', '/manifest.webmanifest', '/favicon.svg', '/icons/',
+  // SOPHIA intake chats for clients, and the route that emails their answers to Mikey
+  '/api/intake', '/intake', '/intake/'];
 const COOKIE = 'hq_auth';
 const YEAR = 60 * 60 * 24 * 365;
 
