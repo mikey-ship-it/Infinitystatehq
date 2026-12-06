@@ -66,6 +66,7 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline
 .card p{margin:0 0 6px}
 .addr{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;overflow-wrap:anywhere}
 .hide{display:none!important}
+.mailbtn{display:inline-flex;align-items:center;text-decoration:none}
 details textarea{width:100%;min-height:110px;border-radius:12px;margin-top:8px}
 .welcome{position:fixed;inset:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}
 .welcome .in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px max(6vw,20px) calc(28px + env(safe-area-inset-bottom,0px))}
@@ -113,7 +114,7 @@ details textarea{width:100%;min-height:110px;border-radius:12px;margin-top:8px}
 </div></footer>
 <script>
 {
-const KEY='is-sophia-site-veronica-v1';
+const KEY='is-sophia-site-veronica-v2';
 const S=[
  {say:'Thanks for making the time, Veronica.'},
  
@@ -128,26 +129,24 @@ const S=[
  {id:'spend',ask:'Monthly ad spend?',opts:['None','Under $500','$500 to $2k','$2k to $5k','$5k+'],only:true},
  {id:'drains',ask:'What drains you most? Pick up to 3.',multi:['Making content','Posting','Ads','Emails and DMs','Follow-ups','Sales calls','Scheduling','Invoicing','Bookkeeping','Session notes','Admin'],max:3,hint:'Or type your own'},
  {say:'Thanks. Now the big one.'},
- {id:'story',ask:'Tell me about your last client, from how they first found you to where they are now.',hint:'Take your time. The more detail the better.'},
- {say:'Love that. A few gaps to fill. Tap "Covered that" if your story already answered it.'},
- {id:'find',ask:'How do most people first find you?',opts:['Covered that']},
- {id:'warm',ask:'What happens between finding you and booking a call?',opts:['Covered that'],hint:'Freebies, emails, DMs, anything'},
- {id:'sell',ask:'How does your sales call go, and how do people pay?',opts:['Covered that']},
- {id:'onboard',ask:'What happens in the first week after someone says yes?',opts:['Covered that']},
- {id:'deliver',ask:'What happens around each session, before and after?',opts:['Covered that']},
- {id:'finish',ask:'When a client lands their role, what then? Testimonials, referrals, next offer?',opts:['Covered that','Nothing yet']},
+ {say:'Let\u2019s walk through how a client goes from first hearing about you to finishing with you, one step at a time.'},
+ {say:'Pick a recent client and talk me through exactly what happened. Include who did what, and any tools or apps used.'},
+ {id:'first',ask:'Step 1. How did they first come across you?',hint:'For example: saw a reel, then followed you'},
+ {id:'steps',loop:true,ask:'What happened next?',opts:['That\u2019s everything'],hint:'The next step, who did it, and any tools used'},
+ {say:'That\u2019s really helpful. Just a couple more.'},
+ {id:'finish',ask:'When a client lands their role, what happens then? Testimonials, referrals, a next offer?',opts:['I covered that','Nothing yet']},
  {id:'backoffice',ask:'Who helps with admin and money stuff?',opts:['Just me']},
  {say:'Nearly done.'},
  {id:'wand',ask:'If you had a magic wand and never had to do one thing in your business again, what would it be?'},
  {id:'wandtime',ask:'And what would you do with that time instead?'},
  {id:'hands',ask:'How hands-on do you want to be with the build?',opts:['Build it for me','Build it with me','Somewhere in between'],only:true},
- {id:'links',ask:'Any links to share? Your website, a recent email, a post you love.',opts:['Skip']},
+ {id:'data',ask:'Where does all your business info live right now? Business plan, branding, client notes, docs. Tap all that apply.',multi:['Google Drive','Dropbox','OneDrive','Notion','Canva','GHL','On my computer','In my head'],hint:'Add anything else, or say what lives where'},
  {say:'That’s everything, Veronica. Thank you.'},
  
  {end:true}
 ];
-const ok=o=>o&&typeof o==='object'&&o.v===2&&Number.isInteger(o.i)&&o.i>=0&&o.i<S.length&&o.a&&typeof o.a==='object'&&o.t&&typeof o.t==='object';
-let st={v:2,i:0,a:{},t:{}};
+const ok=o=>o&&typeof o==='object'&&o.v===3&&Number.isInteger(o.i)&&o.i>=0&&o.i<S.length&&o.a&&typeof o.a==='object'&&o.t&&typeof o.t==='object';
+let st={v:3,i:0,a:{},t:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(ok(r))st=r}catch(e){}
 try{const h=window.claude?.hot?.data;if(ok(h))st=h}catch(e){}
 window.claude?.hot?.snapshot?.(()=>st);
@@ -169,15 +168,14 @@ function setInput(s){
     const d=document.createElement('button');d.className='chip done';d.textContent='Done';d.onclick=()=>answer(s,[...sel,msg.value.trim()].filter(Boolean).join(', ')||'None of these');chips.appendChild(d)}
   if(s.opts)s.opts.forEach(o=>{const b=document.createElement('button');b.className='chip';b.textContent=o;b.onclick=()=>answer(s,o);chips.appendChild(b)});
   if(s.only)send.disabled=true;
-  $('undo').disabled=!Object.keys(st.a).length;
+  $('undo').disabled=!Object.keys(st.a).length&&!(S[st.i]&&S[st.i].loop&&arr(S[st.i].id).length);
   if(!s.only&&window.innerWidth>700)msg.focus({preventScroll:true});
 }
 function endCard(){
   const c=document.createElement('div');c.className='b them card';
-  c.innerHTML='<p id="sendmsg">Sending your answers to Mikey\u2026</p><div class="row"><button class="chip done hide" id="resend">Send again</button></div><details id="backup" class="hide" style="margin-top:10px"><summary style="cursor:pointer;color:var(--soft)">Or copy them instead</summary><textarea id="all" readonly aria-label="Your answers"></textarea><div class="row"><button class="chip" id="copy">Copy my answers</button></div><p class="tip" id="copied" style="margin:8px 0 0;color:var(--soft);font-size:13px"></p></details>';
+  c.innerHTML='<p id="sendmsg">Sending your answers to Mikey\u2026</p><div class="row"><button class="chip done hide" id="resend">Send again</button></div><div id="backup" class="hide" style="margin-top:10px"><a class="chip done mailbtn" id="mail" href="#">Email my answers instead</a><p style="margin:10px 0 0;color:var(--soft);font-size:13px">Or email <span class="addr">mikey@innersystems.ai</span> and he\u2019ll sort it.</p></div>';
   thread.appendChild(c);
-  const txt=allText();$('all').value=txt;
-  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it to Mikey on WhatsApp or email.'}catch(e){$('all').focus();$('all').select();$('copied').textContent='Select the text above and copy it.'}};
+  $('mail').href='mailto:mikey@innersystems.ai?subject='+encodeURIComponent('SOPHIA intake: Veronica Jones')+'&body='+encodeURIComponent(allText());
   $('resend').onclick=()=>sendIt();
   $('foot').classList.add('hide');down();
   if(st.sent){$('sendmsg').innerHTML='<b>Sent.</b> Mikey has your answers. See you Tuesday.';return}
@@ -185,7 +183,7 @@ function endCard(){
 }
 async function sendIt(){
   $('sendmsg').textContent='Sending your answers to Mikey\u2026';$('resend').classList.add('hide');
-  const answers=S.filter(s=>s.id&&s.id!=='ready').map(s=>({q:s.ask,a:st.a[s.id]||'(skipped)'}));
+  const answers=S.filter(s=>s.id&&s.id!=='ready').map(s=>({q:s.loop?'Next steps':s.ask,a:ansText(s)}));
   try{
     const r=await fetch('/api/intake',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({intake:'veronica',answers})});
     const d=await r.json().catch(()=>({}));
@@ -193,17 +191,22 @@ async function sendIt(){
     st.sent=true;save();
     $('sendmsg').innerHTML='<b>Sent.</b> Mikey has your answers. See you Tuesday.';$('backup').classList.add('hide');
   }catch(e){
-    $('sendmsg').innerHTML='That didn\u2019t send. Tap <b>Send again</b>, or copy your answers below and send them to Mikey.';
-    $('resend').classList.remove('hide');$('backup').classList.remove('hide');$('backup').open=true;
+    $('sendmsg').innerHTML='That didn\u2019t send. Tap <b>Send again</b>, or email your answers instead.';
+    $('resend').classList.remove('hide');$('backup').classList.remove('hide');
   }
   down();
 }
-function allText(){let o='Veronica Jones: chat with Sophia (InnerSystems)\n\n';S.forEach(s=>{if(s.id&&s.id!=='ready')o+='Q: '+s.ask+'\nA: '+(st.a[s.id]||'(skipped)')+'\n\n'});return o}
+const loopQ=(s,n)=>'Step '+(n+2)+'. '+s.ask;
+const arr=id=>Array.isArray(st.a[id])?st.a[id]:[];
+const ansText=s=>s.loop?(arr(s.id).map((x,j)=>'Step '+(j+2)+': '+x).join('\n')||'(none)'):(st.a[s.id]||'(skipped)');
+function allText(){let o='Veronica Jones: chat with Sophia (InnerSystems)\n\n';S.forEach(s=>{if(s.id&&s.id!=='ready')o+='Q: '+(s.loop?'Next steps':s.ask)+'\nA: '+ansText(s)+'\n\n'});return o}
 function replay(){
   thread.innerHTML='<div class="day">Today</div>';last='';
-  for(let k=0;k<st.i&&k<S.length;k++){const s=S[k];if(s.say)bubble(s.say,'them',st.t['s'+k]||'');else if(s.ask){bubble(s.ask,'them',st.t['q'+k]||'');if(s.id in st.a)bubble(st.a[s.id],'me',st.t[s.id]||'')}}
+  const pairs=(s,k)=>{arr(s.id).forEach((x,j)=>{bubble(loopQ(s,j),'them',st.t['q'+k+'_'+j]||'');bubble(x,'me',st.t[s.id+'_'+j]||'')})};
+  for(let k=0;k<st.i&&k<S.length;k++){const s=S[k];if(s.say)bubble(s.say,'them',st.t['s'+k]||'');else if(s.loop){pairs(s,k);const n=arr(s.id).length;bubble(loopQ(s,n),'them',st.t['q'+k+'_'+n]||'');bubble(s.opts[0],'me',st.t[s.id+'_done']||'')}else if(s.ask){bubble(s.ask,'them',st.t['q'+k]||'');if(s.id in st.a)bubble(st.a[s.id],'me',st.t[s.id]||'')}}
   const cur=S[st.i];
-  if(cur&&cur.ask){bubble(cur.ask,'them',st.t['q'+st.i]||now());setInput(cur)}
+  if(cur&&cur.loop){pairs(cur,st.i);const n=arr(cur.id).length;bubble(loopQ(cur,n),'them',st.t['q'+st.i+'_'+n]||now());setInput(cur)}
+  else if(cur&&cur.ask){bubble(cur.ask,'them',st.t['q'+st.i]||now());setInput(cur)}
   else if(cur&&cur.end){endCard()}
   else if(cur&&cur.say){setInput(null);advance(true)}
   else if(st.i===0){setInput(null);advance(true)}
@@ -215,7 +218,7 @@ async function advance(){
   while(st.i<S.length){
     const s=S[st.i];
     if(s.end){save();endCard();break}
-    const key=(s.say?'s':'q')+st.i;const text=s.say||s.ask;
+    const n=s.loop?arr(s.id).length:0;const key=(s.say?'s':'q')+st.i+(s.loop?'_'+n:'');const text=s.say||(s.loop?loopQ(s,n):s.ask);
     await typeOut(text);st.t[key]=now();bubble(text,'them',st.t[key]);
     if(s.ask){save();setInput(s);break}
     st.i++;save();
@@ -224,13 +227,21 @@ async function advance(){
 }
 function answer(s,val){
   if(busy)return;val=String(val).trim();if(!val)return;
+  if(s.loop){
+    if(val===s.opts[0]){st.t[s.id+'_done']=now();bubble(val,'me',st.t[s.id+'_done'])}
+    else{const list=arr(s.id);st.t[s.id+'_'+list.length]=now();bubble(val,'me',st.t[s.id+'_'+list.length]);list.push(val);st.a[s.id]=list;msg.value='';msg.style.height='';save();advance();return}
+    msg.value='';msg.style.height='';st.i++;save();advance();return}
   st.a[s.id]=val;st.t[s.id]=now();bubble(val,'me',st.t[s.id]);msg.value='';msg.style.height='';
   st.i++;save();advance();
 }
 send.onclick=()=>{const s=S[st.i];if(!s||!s.ask)return;if(s.multi){answer(s,[...sel,msg.value.trim()].filter(Boolean).join(', ')||'None of these')}else answer(s,msg.value)};
 msg.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();send.click()}});
 msg.addEventListener('input',()=>{msg.style.height='auto';msg.style.height=Math.min(msg.scrollHeight,140)+'px'});
-$('undo').onclick=()=>{if(busy)return;let k=st.i-1;while(k>=0&&!S[k].ask)k--;if(k<0)return;const id=S[k].id;const prev=st.a[id]||'';delete st.a[id];st.i=k;save();replay();if(!S[k].only)msg.value=prev};
+$('undo').onclick=()=>{if(busy)return;const c=S[st.i];
+  if(c&&c.loop&&arr(c.id).length){const list=arr(c.id);const prev=list.pop();st.a[c.id]=list;save();replay();msg.value=prev;return}
+  let k=st.i-1;while(k>=0&&!S[k].ask)k--;if(k<0)return;
+  if(S[k].loop){st.i=k;save();replay();return}
+  const id=S[k].id;const prev=st.a[id]||'';delete st.a[id];st.i=k;save();replay();if(!S[k].only)msg.value=prev};
 const W=$('welcome');
 if(st.i>0){W.remove();replay()}else{$('start').onclick=()=>{W.remove();replay()}}
 }
