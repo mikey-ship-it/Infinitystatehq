@@ -9,7 +9,7 @@ Everything about the business lives in Notion under one page, **AI Brain** (`42a
 - **Team Rules:** Notion page `42af87ca354081b3a2d8c5cb363f60de`.
 - **Infinity State HQ Skills** (readable copy of every skill, used by the Claude app and Grok Bot): Notion page `42af87ca3540810d89d7e6c0e686b73c`.
 - **CRM, clients and leads:** Notion data source `collection://227f87ca-3540-8125-bc3c-000b9c568c5d`.
-- **HQ dashboard:** the website in `site/`, hosted on Vercel. It's the main copy. (An older copy is the Claude artifact https://claude.ai/artifact/MeiSGf6B32G4rYp8nR7qVf.)
+- **HQ dashboard:** the website in `site/`, hosted on Vercel. It's the main copy. (The pinned Claude artifact https://claude.ai/artifact/MeiSGf6B32G4rYp8nR7qVf is now just a link to the website. Make all HQ changes in `site/`.)
 
 ## The team
 
