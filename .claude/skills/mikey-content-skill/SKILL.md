@@ -28,7 +28,7 @@ Org content under either brand (a proposal, deck, SOW or org pitch) follows the 
 
 ## Before writing anything
 
-First read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, voice and brand. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated. Don't open its private sub-page. Save finished content to Drive `Infinity State / 04 Content` (`1qghiZk2_DKcB3YXBTFempRGKHC60ySQ6`).
+First read Part A of Mikey's digital twin in Notion (`notion-fetch` page `33ff87ca354081aa8339d9902dcf0583`, "Mikey Ferraris: Digital Twin"). It is the source of truth for his bio, business plan, ideal client (Dave), method, offers, voice and brand. If it and this skill disagree, the twin wins; tell Mikey so this skill can be updated. Don't open its private sub-page. Give finished content back in chat. There is no content folder on Drive; ask Zeus to add one if Mikey wants files saved.
 
 Read these project docs first. Do not write from this file alone.
 
