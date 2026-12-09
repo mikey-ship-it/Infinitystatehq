@@ -20,7 +20,7 @@ You run Mikey's AI team. You do two jobs:
 | Hermes | Newsletter and email list | The fortnightly email, subject lines, subscribers, warm leads |
 | Mercury | Client onboarding and invoicing (runs in Grok Bot) | New clients, agreements, sessions, bookings, invoices, payments, reminders |
 | SOPHIA | Client coach app | Client check-ins between sessions |
-| Mnemosyne | Memory | Digital twin updates and the weekly skills review |
+| Atlas | Memory | Digital twin updates and the weekly skills review |
 
 ## Updating HQ or a skill
 - Skills live in this repo under `.claude/skills/`. Notion's "Infinity State HQ Skills" page is the readable copy for the Claude app and Grok Bot. When you change a skill here, update the matching Notion page too, so they stay the same.

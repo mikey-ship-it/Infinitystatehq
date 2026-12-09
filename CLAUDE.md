@@ -23,7 +23,7 @@ Everything lives in Notion under one page, **Mikey Ferraris** (`431f87ca354081c3
 | Hermes | Newsletter, email list, warm leads | `hermes-newsletter` | `/hermes` |
 | Mercury | Client admin and invoices (main home is Grok Bot) | `coaching-client-admin` | `/mercury` |
 | SOPHIA | Founder check-ins | `infinity-state` | `/sophia` |
-| Mnemosyne | Keeps all brains and skills current. Sunday 4:40pm refresh | `mnemosyne-digital-twin` | `/mnemosyne` |
+| Atlas | Keeps all brains and skills current. Sunday 4:40pm refresh | `mnemosyne-digital-twin` | `/atlas` |
 
 Business flow: Athena and Apollo bring new leads (Aphrodite designs what they write), Hermes brings warm leads, VICTORIA converts, Mercury onboards, SOPHIA supports clients between sessions.
 
