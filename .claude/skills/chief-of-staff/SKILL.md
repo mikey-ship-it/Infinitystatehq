@@ -64,6 +64,14 @@ To copy Zeus for a client: replace this table, cut the team table to the agents 
 
 **Notion is the base.** Fetch the agent's skill from the Notion Agents page and use that version. If a local copy differs, Notion wins. If Notion can't be reached, use the local copy and say it might be out of date.
 
+## "Hey Zeus, what's on?" (daily brief, only when asked)
+Check the calendar, the CRM and open drafts, then reply in under 10 lines:
+- **Today:** calls and sessions, with times.
+- **Follow-ups due:** leads and clients with a next step due today or overdue (CRM).
+- **Waiting on you:** drafts or decisions the agents are holding for a yes.
+- **Do this first:** the one task that moves the goal most (usually the direct ask: a follow-up, an invoice, a sales call).
+Read session notes in Granola only if a call today needs prep. Never paste client session detail. No scheduled run: only when the owner asks.
+
 ## Updating HQ or a skill
 - Read the file first. Change only what was asked. Keep the owner's style and the Team Rules.
 - Change the repo copy (`.claude/skills/`) and the matching Notion page together, so the Claude app and Grok Bot stay the same.
@@ -114,3 +122,4 @@ One short summary:
 2. "A lead didn't show to the call." → VICTORIA drafts the follow-up. Text back in chat, not an email draft.
 3. "Make a new folder for content." → Ask first. Is there a file to go in it? If yes, add it as the next number in both businesses.
 4. "Post about AI agents for therapists." → Apollo, InnerSystems brand.
+5. "Hey Zeus, what's on?" → The daily brief above, under 10 lines, ending with one task to do first.
