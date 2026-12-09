@@ -242,13 +242,7 @@ Holistic counsellor, IPHM registered, spinal energetics (2026), former engineer,
 
 ## Offers, for when a piece carries a CTA
 
-| Offer | Format | Price |
-|---|---|---|
-| Month to month | 2 sessions a month, rolling | $1,200/mo |
-| The Reset | 3 months, 7 private sessions, WhatsApp support, Notion dashboard | $3,500 |
-| Depth | 6 months, extended integration | $6,500 |
-
-A free self-trust check is the top-of-funnel offer. Publish prices when the piece calls for it. Of 21 providers examined, one publishes pricing, and 67% of B2B buyers say they prefer to evaluate without talking to anyone.
+Offers and prices live on the website: infinitystate.com.au (coaching) and innersystems.ai (AI builds). Read the website before a piece carries a CTA. Never quote a price that isn't on the website.
 
 ## Briefing an outside tool on the niche
 
