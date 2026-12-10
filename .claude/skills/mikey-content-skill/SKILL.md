@@ -89,6 +89,16 @@ Only when asked. Pick from:
 3. The click. The thing they thought was happening isn't.
 4. Land small. One thing to try tomorrow, or a dry line. Then one CTA if needed.
 
+**Carousels:** slide 1 is the hook and reads in one second (a conditional opener works: "If you've been pulling away lately..."). Slides 2 to 5 are one or two lines each. Second-last is the click. Last lands small or carries the CTA. The caption echoes the carousel's own words.
+
+**Captions:** open with a claim he has earned (8 years in engineering, over 1,000 students at UTS), give the observation, name the quiet risk, implicate himself, land on one line.
+
+**His moves:** the confessional pivot ("I know this, because I lived it"), swearing only at the emotional peak and only on Instagram, the anti-woo line ("This isn't mindset fluff") when the topic sounds soft. Draw on his named tools (the spotlight, what's not yours, let your body vote) from the brand's Method page.
+
+**Research:** a scenario is not a forecast. Only say what the source says. Keep his framing marked as his. If the source is less flattering than the soundbite, say so in one line.
+
+**Org content** (proposals, decks, pitches): no spiritual or energetic words. Say presence, self-regulation, psychological safety, behavioural change.
+
 **Rules:**
 - The cheque test: could the person in this story pay for coaching? If not, keep the feeling and change the person.
 - Buyer words, not practitioner words. The Content page lists both.
