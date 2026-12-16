@@ -13,19 +13,7 @@ Everything lives in Notion under one page, **Mikey Ferraris** (`431f87ca354081c3
 
 ## The team
 
-| Agent | Job | Skill (in `.claude/skills/`) | Shortcut |
-|---|---|---|---|
-| Zeus | Chief of Staff. HQ and skill updates, routing | `chief-of-staff` | `/zeus` |
-| VICTORIA | Sales coach | `victoria-call-feedback`, `innersystems-sales-engine` | `/victoria` |
-| Apollo | Content and trends: hooks, reels, scripts, captions, carousel text | `mikey-content-skill`, `niche-hook-scout` | `/apollo` |
-| Athena | Copywriting: website, workshop, offer and ad copy | `copywriting` | `/athena` |
-| Aphrodite | Design: carousels, graphics, decks, pages (Canva, Gamma) | `aphrodite-design`, `frontend-design` | `/aphrodite` |
-| Hermes | Newsletter, email list, warm leads | `hermes-newsletter` | `/hermes` |
-| Mercury | Client admin and invoices (main home is Grok Bot) | `coaching-client-admin` | `/mercury` |
-| SOPHIA | Founder check-ins | `infinity-state` | `/sophia` |
-| Atlas | Keeps all brains and skills current. Sunday 4:40pm refresh | `mnemosyne-digital-twin` | `/atlas` |
-
-Business flow: Athena and Apollo bring new leads (Aphrodite designs what they write), Hermes brings warm leads, VICTORIA converts, Mercury onboards, SOPHIA supports clients between sessions.
+The agents live in Notion only: the Agents page (`42af87ca3540810d89d7e6c0e686b73c`). There are no skill copies in this repo. Start with the Loader page under Agents (`438f87ca35408163b9e3f6713b407345`), pick the agent, and read its Notion page fresh. Who does what, and which tools, is on Team setup (`437f87ca354081ce8f76e688231bf31d`).
 
 ## Rules for every session
 
@@ -33,6 +21,6 @@ Business flow: Athena and Apollo bring new leads (Aphrodite designs what they wr
 2. Drafts only. Never send, post, publish or schedule anything without Mikey's yes. For messages to clients or leads, give the text back in chat.
 3. Plain, simple Australian English. Never use em dashes. Never invent testimonials, numbers or prices.
 4. Check the brand first: Infinity State or InnerSystems. Never mix the two in one piece of work.
-5. When you change a skill here, update the matching page on the Agents page in Notion too, so the Claude app and Grok Bot stay the same.
+5. Skills are changed in Notion only, never copied here.
 6. Commit every change with a short plain message, so Mikey can roll back.
 7. Meeting and session notes stay in Granola. Don't copy them into Notion. When a task needs context on a client, lead or meeting, search Granola first and read the relevant notes. Keep client session detail private.
